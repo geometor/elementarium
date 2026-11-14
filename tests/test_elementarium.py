@@ -18,12 +18,15 @@ from geometor.elementarium import (
     brewster_plate_s_reflectance_exact,
     brewster_s_reflectance_exact,
     brewster_spread,
+    build_mark_i_cad_assembly,
     build_plate_model,
     export_all_plates,
     export_bench_blueprint_svg,
+    export_cad_package,
     export_prototype_data_js,
     fresnel_reflectance,
     paraxial_blur_mm,
+    render_cad_studio_png,
     run_cli,
 )
 
@@ -107,6 +110,7 @@ def test_exporters_bom_and_cli(tmp_path: Path) -> None:
     elem = Elementarium()
     assert len(elem.bom) == 11
     assert len(PRIMER_PLATES) == 6
+    assert elem.summary()["cad_parts"] == 11
 
     plate_svgs = export_all_plates(tmp_path / "plates")
     assert len(plate_svgs) == 6
@@ -130,3 +134,31 @@ def test_exporters_bom_and_cli(tmp_path: Path) -> None:
     assert run_cli(["plates"]) == 0
     assert run_cli(["bom"]) == 0
     assert run_cli(["prototype"]) == 0
+
+
+def test_watertight_3d_cad_stl_kit_and_studio_render(tmp_path: Path) -> None:
+    """Verify every 3D CAD solid is manifold watertight with valid binary STL and PNG output."""
+    meshes = build_mark_i_cad_assembly()
+    assert len(meshes) == 11
+    mech_parts = [m for m in meshes if m.part_id.startswith("mk1_")]
+    assert len(mech_parts) == 6
+
+    for mesh in meshes:
+        assert mesh.is_watertight(), f"{mesh.part_id} failed manifold watertight check"
+        assert mesh.signed_volume_mm3() > 0.0
+        stl_bytes = mesh.to_binary_stl()
+        assert len(stl_bytes) == 84 + 50 * len(mesh.triangles)
+
+    cad_dir = tmp_path / "fabrication"
+    written = export_cad_package(cad_dir)
+    assert sum(1 for k in written if k.startswith("mk1_")) == 6
+    assert written["obj"].is_file()
+    assert written["mtl"].is_file()
+    assert written["js"].is_file()
+    assert "window.ELEMENTARIUM_CAD_MESH" in written["js"].read_text(encoding="utf-8")
+
+    png_path = render_cad_studio_png(cad_dir / "preview.png", explode=0.5, width=320, height=180)
+    assert png_path.is_file()
+    assert png_path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+    assert run_cli(["build-cad", "-o", str(tmp_path / "cli_cad"), "--no-renders"]) == 0

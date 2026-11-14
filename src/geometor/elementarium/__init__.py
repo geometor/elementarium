@@ -4,7 +4,9 @@ Provides :class:`~geometor.elementarium.elementarium.Elementarium`, optical tier
 specifications (:mod:`~geometor.elementarium.tiers`), Fresnel & Jones optical
 physics (:mod:`~geometor.elementarium.optics`), Mark I desktop bench & BOM
 specifications (:mod:`~geometor.elementarium.bench`, :mod:`~geometor.elementarium.design`),
-and Primer reticle/simulator exporters (:mod:`~geometor.elementarium.plates`).
+watertight 3D CAD / STL fabrication (:mod:`~geometor.elementarium.cad`,
+:mod:`~geometor.elementarium.cad_render`), and Primer reticle/simulator exporters
+(:mod:`~geometor.elementarium.plates`).
 """
 
 from __future__ import annotations
@@ -16,6 +18,14 @@ from .bench import (
     MarkIBenchSpec,
     build_keystone_plate_model,
 )
+from .cad import (
+    OPTICAL_CENTER_Z_MM,
+    CadMixin,
+    SolidMesh,
+    build_mark_i_cad_assembly,
+    export_cad_package,
+)
+from .cad_render import render_cad_studio_png
 from .cli import run_cli
 from .design import (
     MARK_I_BOM,
@@ -67,11 +77,13 @@ __all__ = [
     "DEFAULT_MARK_I_BENCH",
     "FUSED_SILICA_ND",
     "MARK_I_BOM",
+    "OPTICAL_CENTER_Z_MM",
     "PHI",
     "PRIMER_PLATES",
     "TIERS",
     "BenchMixin",
     "BomItem",
+    "CadMixin",
     "DesignMixin",
     "Elementarium",
     "MarkIBenchSpec",
@@ -79,6 +91,7 @@ __all__ = [
     "OpticsMixin",
     "PlatesMixin",
     "PrimerPlate",
+    "SolidMesh",
     "TiersMixin",
     "__version__",
     "birefringent_transmission",
@@ -86,6 +99,7 @@ __all__ = [
     "brewster_s_reflectance_exact",
     "brewster_spread",
     "build_keystone_plate_model",
+    "build_mark_i_cad_assembly",
     "build_p1_harmonic_model",
     "build_p2_quadrance_model",
     "build_p3_brewster_model",
@@ -94,11 +108,13 @@ __all__ = [
     "build_plate_model",
     "export_all_plates",
     "export_bench_blueprint_svg",
+    "export_cad_package",
     "export_plate_svg",
     "export_prototype_data_js",
     "fresnel_reflectance",
     "paraxial_blur_mm",
     "render_bench_blueprint_svg",
+    "render_cad_studio_png",
     "render_keystone_svg",
     "render_plate_svg",
     "run_cli",

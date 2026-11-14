@@ -9,6 +9,7 @@ from typing import Sequence
 from rich.console import Console
 from rich.table import Table
 
+from .cad_render import render_cad_studio_png
 from .elementarium import Elementarium
 
 
@@ -28,6 +29,23 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("plates", help="List the Mark I Primer plate sequence (P0-P5)")
     sub.add_parser("bom", help="Display the 11-item Mark I Bill of Materials")
     sub.add_parser("prototype", help="Show Virtual Prototype console path and optical telemetry")
+
+    cad_cmd = sub.add_parser(
+        "build-cad",
+        help="Generate watertight 3D .stl kit, .obj/.mtl assembly, web CAD mesh, and studio PNGs",
+    )
+    cad_cmd.add_argument(
+        "-o",
+        "--output-dir",
+        type=Path,
+        default=Path("docsrc/_static/fabrication"),
+        help="Target directory for 3D CAD fabrication package",
+    )
+    cad_cmd.add_argument(
+        "--no-renders",
+        action="store_true",
+        help="Skip rendering shaded studio PNG plates",
+    )
 
     exp = sub.add_parser(
         "export-masks",
@@ -153,11 +171,32 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
 
     if cmd == "prototype":
         sim_html = Path("docsrc/_static/simulator/index.html").resolve()
+        cad_html = Path("docsrc/_static/fabrication/cad_viewer.html").resolve()
         docs_html = Path("docs/_static/simulator/index.html").resolve()
-        console.print("[bold cyan]Elementarium Mark I — Virtual Optical Bench[/bold cyan]")
-        console.print(f"  Source Console : file://{sim_html}")
+        console.print("[bold cyan]Elementarium Mark I — Prototype Consoles[/bold cyan]")
+        console.print(f"  Optical Bench  : file://{sim_html}")
+        console.print(f"  3D CAD & STL   : file://{cad_html}")
         if docs_html.is_file():
             console.print(f"  Compiled Docs  : file://{docs_html}")
+        return 0
+
+    if cmd == "build-cad":
+        out_dir: Path = args.output_dir
+        written = elem.export_cad_files(out_dir)
+        stl_count = sum(1 for k in written if k.startswith("mk1_"))
+        console.print(f"[green]Exported {stl_count} watertight binary .stl parts ->[/green] {out_dir / 'stl'}")
+        console.print(f"[green]Exported Wavefront assembly              ->[/green] {written['obj']}")
+        console.print(f"[green]Exported interactive 3D CAD mesh bundle ->[/green] {written['js']}")
+        if not args.no_renders:
+            p_asm = render_cad_studio_png(out_dir / "mark_i_assembled_studio.png", explode=0.0)
+            p_exp = render_cad_studio_png(
+                out_dir / "mark_i_exploded_studio.png",
+                explode=1.0,
+                yaw_deg=54.0,
+                pitch_deg=26.0,
+            )
+            console.print(f"[green]Rendered assembled 3D studio plate      ->[/green] {p_asm}")
+            console.print(f"[green]Rendered exploded 3D studio plate       ->[/green] {p_exp}")
         return 0
 
     if cmd == "export-masks":

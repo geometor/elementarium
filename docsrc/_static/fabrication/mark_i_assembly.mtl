@@ -1,0 +1,56 @@
+# GEOMETOR Elementarium Mark I Material Library
+newmtl mk1_01_golden_rail
+Kd 0.1500 0.1900 0.2600
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mk1_02_keystone_carrier
+Kd 0.2400 0.3000 0.3900
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl optic_p0_keystone_silica
+Kd 0.9600 0.6800 0.2200
+Ks 0.35 0.35 0.35
+d 0.550
+
+newmtl mk1_03_collimator_mount
+Kd 0.2400 0.3000 0.3900
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl optic_l1_singlet_silica
+Kd 0.3000 0.7600 0.9800
+Ks 0.35 0.35 0.35
+d 0.450
+
+newmtl mk1_04_rotary_reticle_stage
+Kd 0.7600 0.5600 0.2500
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl optic_r2_reticle_silica
+Kd 0.3200 0.9000 0.5600
+Ks 0.35 0.35 0.35
+d 0.500
+
+newmtl mk1_08_brewster_cradle
+Kd 0.2800 0.2600 0.4200
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl optic_b3_brewster_flats
+Kd 0.7600 0.5200 0.9800
+Ks 0.35 0.35 0.35
+d 0.480
+
+newmtl mk1_10_screen_holder
+Kd 0.2400 0.3000 0.3900
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl optic_s4_diffuser_screen
+Kd 0.9400 0.9600 0.9900
+Ks 0.35 0.35 0.35
+d 0.720
+

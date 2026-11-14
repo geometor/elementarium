@@ -46,8 +46,11 @@ Managed with ``uv`` targeting Python 3.13:
    # List Mark I Primer plates (P0 - P5)
    python -m geometor.elementarium plates
 
-   # Export 1:1 50mm x 50mm fabrication/projection SVG mask for Plate 0
-   python -m geometor.elementarium export-masks
+   # Export all 6 Primer reticle SVGs, CAD blueprint, and Virtual Bench bundle
+   python -m geometor.elementarium export-masks --all
+
+   # Generate watertight 3D .stl fabrication kit, .obj/.mtl assembly, and studio renders
+   python -m geometor.elementarium build-cad
 
 Documentation
 -------------

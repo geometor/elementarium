@@ -8,6 +8,7 @@ Design, simulate, and fabricate a self-contained benchtop optical prototype requ
 - [x] Finalize Mark I physical optical rail geometry (`180 × 80 × 24 mm` baseplate, `50 × 50 mm` reticle standard, $z_k = u\phi^k$ kinematic detents, 11-item BOM, and multi-view CAD blueprint).
 - [x] Build exact float-free `geometor.model` constructions and 1:1 `50 × 50 mm` SVG reticle masks for `P0`–`P5` (*Vesica Keystone*, *Complete Quadrangle Harmonic Lock*, *(3,4,5) Quadrance Lattice*, *Brewster $90^\circ$ Key*, *Dual-Azimuth Pentagram Waveplate*, and *Hexagonal 7-Node DAG + 49-Bit Ring*).
 - [x] Implement **Mark I Virtual Optical Bench** (`docsrc/_static/simulator/index.html`) simulating real-time 3D ray optics, paraxial defocus, two-surface Fresnel polarization, spectral Jones birefringence, and autonomous sensor cold-boot decoding.
+- [x] Generate 1:1 watertight 3D CAD fabrication kit (`cad.py`, `cad_render.py`, 6 binary `.stl` mounts, `.obj`/`.mtl` assembly, interactive Exploded STL Inspector, and live `IngeTrazo` / `FreeCAD` parametric scripts in `model_3d/`).
 - [ ] Extend Primer mask set (`P6`–`P12`) bridging Euclidean proportion to harmonic wave mechanics, $\text{SiO}_2$ lattice metrology, and periodic atomic structure.
 - [ ] Fabricate physical Mark I Track I benchtop rig and conduct blind human & camera cold-boot trials.
 
