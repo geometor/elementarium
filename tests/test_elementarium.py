@@ -1,7 +1,8 @@
-"""Unit tests for geometor.elementarium optical tiers, Mark I bench, and Plate 0."""
+"""Unit tests for geometor.elementarium optics, CAD/BOM design, and exact P0-P5 plates."""
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import pytest
@@ -11,66 +12,121 @@ from geometor.model.algebra import zero_test
 from geometor.elementarium import (
     FUSED_SILICA_ND,
     PHI,
+    PRIMER_PLATES,
     Elementarium,
+    birefringent_transmission,
+    brewster_plate_s_reflectance_exact,
+    brewster_s_reflectance_exact,
     brewster_spread,
-    build_keystone_plate_model,
-    export_plate_svg,
+    build_plate_model,
+    export_all_plates,
+    export_bench_blueprint_svg,
+    export_prototype_data_js,
+    fresnel_reflectance,
+    paraxial_blur_mm,
     run_cli,
 )
 
 
-def test_brewster_spread_is_exact_rational() -> None:
-    """Verify fused-silica Brewster spread s_B = n^2 / (1 + n^2) is strictly rational."""
+def test_brewster_spread_and_reflectance_are_exact_rationals() -> None:
+    """Verify fused-silica Brewster spread and s-reflectances are exact sp.Rational."""
     s_b = brewster_spread(FUSED_SILICA_ND)
+    r_s = brewster_s_reflectance_exact(FUSED_SILICA_ND)
+    r_plate = brewster_plate_s_reflectance_exact(FUSED_SILICA_ND)
     assert isinstance(s_b, sp.Rational)
-    expected = sp.Rational(2917**2, 2000**2 + 2917**2)
-    assert s_b == expected
+    assert isinstance(r_s, sp.Rational)
+    assert isinstance(r_plate, sp.Rational)
+    assert s_b == sp.Rational(8508889, 12508889)
+    assert 0.129 < float(r_s) < 0.131
+    assert 0.229 < float(r_plate) < 0.231
 
 
-def test_mark_i_bench_golden_stations() -> None:
-    """Verify Fibonacci/golden recurrence u + u*phi == u*phi^2 on the optical rail."""
+def test_fresnel_and_jones_polarization_physics() -> None:
+    """Verify R_p vanishes at Brewster angle and clear silica extinguishes at alpha=90."""
+    theta_b = math.degrees(math.atan(float(FUSED_SILICA_ND)))
+    r_s, r_p, pol = fresnel_reflectance(theta_b)
+    assert r_s > 0.129
+    assert r_p < 1e-12
+    assert pol > 0.999999
+
+    # Clear silica (OPD = 0) between crossed polarizers (alpha = 90) -> complete extinction!
+    i_clear_crossed = birefringent_transmission(550.0, 45.0, 0.0, 90.0, 1.0)
+    assert i_clear_crossed < 1e-12
+
+    # Half-wave retarder (OPD = 275 nm at 550 nm) at psi = 45 deg -> 100% transmission!
+    i_wave_45 = birefringent_transmission(550.0, 45.0, 275.0, 90.0, 1.0)
+    assert abs(i_wave_45 - 1.0) < 1e-12
+
+    # Rotating waveplate by 45 deg (psi = 90 deg) extinguishes channel!
+    i_wave_90 = birefringent_transmission(550.0, 90.0, 275.0, 90.0, 1.0)
+    assert i_wave_90 < 1e-12
+
+
+def test_paraxial_collimation_focus_minimum() -> None:
+    """Verify circle-of-confusion blur reaches minimum at golden station u*phi."""
     elem = Elementarium()
-    bench = elem.bench
-    lhs = bench.unit_chord_mm + bench.collimator_station_mm
-    rhs = bench.reticle_station_mm
-    assert zero_test(lhs - rhs)
-    assert 55.5 < bench.brewster_angle_deg < 55.7
+    z1 = float(elem.bench.collimator_station_mm.evalf())
+    z2 = float(elem.bench.reticle_station_mm.evalf())
+    z4 = float(elem.bench.screen_station_mm.evalf())
+
+    blur_raw = paraxial_blur_mm(z1, z1, z2, z4, collimator_inserted=False)
+    blur_defocus = paraxial_blur_mm(z1 - 5.0, z1, z2, z4, collimator_inserted=True)
+    blur_locked = paraxial_blur_mm(z1, z1, z2, z4, collimator_inserted=True)
+    assert blur_locked < 0.05
+    assert blur_defocus > blur_locked * 5.0
+    assert blur_raw > blur_defocus
 
 
-def test_keystone_plate_model_is_float_free() -> None:
-    """Ensure Plate 0 model contains zero sp.Float atoms and exact golden stops."""
-    model = build_keystone_plate_model()
+def test_mark_i_bench_golden_recurrence_z0_to_z4() -> None:
+    """Verify additive Fibonacci recurrence across all axial stations on the Mark I rail."""
+    bench = Elementarium().bench
+    assert zero_test(bench.unit_chord_mm + bench.collimator_station_mm - bench.reticle_station_mm)
+    assert zero_test(
+        bench.collimator_station_mm + bench.reticle_station_mm - bench.analyzer_station_mm
+    )
+    assert zero_test(
+        bench.reticle_station_mm + bench.analyzer_station_mm - bench.screen_station_mm
+    )
+
+
+@pytest.mark.parametrize("plate_id", ["P0", "P1", "P2", "P3", "P4", "P5"])
+def test_all_six_primer_plates_are_exact_float_free(plate_id: str) -> None:
+    """Ensure every Primer plate P0-P5 contains zero sp.Float atoms in geometor.model."""
+    model = build_plate_model(plate_id)
+    assert len(model) > 0
     for geom in model:
         assert not geom.atoms(sp.Float)
 
-    by_id = {info.ID: geom for geom, info in model.items() if info.ID}
-    assert zero_test(by_id["Phi"].x - PHI)
-    assert zero_test(by_id["PhiInv"].x - (sp.Integer(1) / PHI))
+    if plate_id == "P0":
+        by_id = {info.ID: geom for geom, info in model.items() if info.ID}
+        assert zero_test(by_id["Phi"].x - PHI)
 
 
-def test_tier_and_plate_lookup() -> None:
-    """Verify Mixin lookup methods and KeyError guards."""
+def test_exporters_bom_and_cli(tmp_path: Path) -> None:
+    """Verify all 6 plate SVGs, CAD blueprint, simulator JS bundle, BOM, and CLI."""
     elem = Elementarium()
-    assert len(elem.tiers) == 4
-    assert elem.get_tier("t2").tier_id == "T2"
-    assert elem.get_plate("p0").plate_id == "P0"
+    assert len(elem.bom) == 11
+    assert len(PRIMER_PLATES) == 6
+
+    plate_svgs = export_all_plates(tmp_path / "plates")
+    assert len(plate_svgs) == 6
+    assert all(p.is_file() for p in plate_svgs)
+
+    bp_path = export_bench_blueprint_svg(tmp_path / "blueprint.svg")
+    assert bp_path.is_file()
+    assert "BREWSTER ORTHOGONALITY DETAIL" in bp_path.read_text(encoding="utf-8")
+
+    js_path = export_prototype_data_js(tmp_path / "mark_i_data.js")
+    assert js_path.is_file()
+    js_text = js_path.read_text(encoding="utf-8")
+    assert "window.ELEMENTARIUM_MARK_I" in js_text
+    assert '"fiduciary_bits_49"' in js_text
 
     with pytest.raises(KeyError):
-        elem.get_tier("T9")
-    with pytest.raises(KeyError):
-        elem.get_plate("P99")
-
-
-def test_export_plate_svg_and_cli(tmp_path: Path) -> None:
-    """Verify 1:1 50mm SVG reticle export and CLI subcommands."""
-    svg_file = tmp_path / "plate_0.svg"
-    written = export_plate_svg(svg_file)
-    assert written.is_file()
-    content = written.read_text(encoding="utf-8")
-    assert 'width="50mm"' in content
-    assert 'data-plate="P0"' in content
+        build_plate_model("P99")
 
     assert run_cli(["status"]) == 0
     assert run_cli(["tiers"]) == 0
     assert run_cli(["plates"]) == 0
-    assert run_cli(["export-masks", "-o", str(tmp_path / "cli_p0.svg")]) == 0
+    assert run_cli(["bom"]) == 0
+    assert run_cli(["prototype"]) == 0

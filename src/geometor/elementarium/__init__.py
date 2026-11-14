@@ -1,9 +1,10 @@
 """Passive optical archive and zero-context geometric bootstrap architecture.
 
 Provides :class:`~geometor.elementarium.elementarium.Elementarium`, optical tier
-specifications (:mod:`~geometor.elementarium.tiers`), Mark I desktop bench
-geometry (:mod:`~geometor.elementarium.bench`), and Primer reticle exporters
-(:mod:`~geometor.elementarium.plates`).
+specifications (:mod:`~geometor.elementarium.tiers`), Fresnel & Jones optical
+physics (:mod:`~geometor.elementarium.optics`), Mark I desktop bench & BOM
+specifications (:mod:`~geometor.elementarium.bench`, :mod:`~geometor.elementarium.design`),
+and Primer reticle/simulator exporters (:mod:`~geometor.elementarium.plates`).
 """
 
 from __future__ import annotations
@@ -16,13 +17,39 @@ from .bench import (
     build_keystone_plate_model,
 )
 from .cli import run_cli
+from .design import (
+    MARK_I_BOM,
+    BomItem,
+    DesignMixin,
+    export_bench_blueprint_svg,
+    render_bench_blueprint_svg,
+)
 from .elementarium import Elementarium
+from .optics import (
+    OpticsMixin,
+    birefringent_transmission,
+    brewster_plate_s_reflectance_exact,
+    brewster_s_reflectance_exact,
+    fresnel_reflectance,
+    paraxial_blur_mm,
+)
 from .plates import (
+    DAG_EDGES,
+    DAG_NODES,
     PRIMER_PLATES,
     PlatesMixin,
     PrimerPlate,
+    build_p1_harmonic_model,
+    build_p2_quadrance_model,
+    build_p3_brewster_model,
+    build_p4_birefringent_model,
+    build_p5_dag_seed_model,
+    build_plate_model,
+    export_all_plates,
     export_plate_svg,
+    export_prototype_data_js,
     render_keystone_svg,
+    render_plate_svg,
 )
 from .tiers import (
     FUSED_SILICA_ND,
@@ -35,22 +62,44 @@ from .tiers import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "DAG_EDGES",
+    "DAG_NODES",
     "DEFAULT_MARK_I_BENCH",
     "FUSED_SILICA_ND",
+    "MARK_I_BOM",
     "PHI",
     "PRIMER_PLATES",
     "TIERS",
     "BenchMixin",
+    "BomItem",
+    "DesignMixin",
     "Elementarium",
     "MarkIBenchSpec",
     "OpticalTier",
+    "OpticsMixin",
     "PlatesMixin",
     "PrimerPlate",
     "TiersMixin",
     "__version__",
+    "birefringent_transmission",
+    "brewster_plate_s_reflectance_exact",
+    "brewster_s_reflectance_exact",
     "brewster_spread",
     "build_keystone_plate_model",
+    "build_p1_harmonic_model",
+    "build_p2_quadrance_model",
+    "build_p3_brewster_model",
+    "build_p4_birefringent_model",
+    "build_p5_dag_seed_model",
+    "build_plate_model",
+    "export_all_plates",
+    "export_bench_blueprint_svg",
     "export_plate_svg",
+    "export_prototype_data_js",
+    "fresnel_reflectance",
+    "paraxial_blur_mm",
+    "render_bench_blueprint_svg",
     "render_keystone_svg",
+    "render_plate_svg",
     "run_cli",
 ]

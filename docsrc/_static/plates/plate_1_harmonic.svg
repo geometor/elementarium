@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="50mm" viewBox="0 0 50.00 50.00" class="euclid-graphic elementarium-reticle" data-plate="P1">
+  <rect x="0.50" y="0.50" width="49.00" height="49.00" fill="#0b0e14" stroke="#8aa2c8" stroke-width="0.25" rx="1.0"/>
+  <line x1="2.50" y1="25.0000" x2="47.50" y2="25.0000" stroke="#2f3f58" stroke-width="0.11" stroke-dasharray="0.8,0.6"/>
+  <line x1="3.0000" y1="25.0000" x2="47.0000" y2="25.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ A B ]" class="axis"/>
+  <line x1="25.0000" y1="47.0000" x2="25.0000" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ C P ]" class="bisector"/>
+  <line x1="5.5169" y1="46.4663" x2="32.3497" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ A P ]" class="quadrangle"/>
+  <line x1="40.1081" y1="46.4663" x2="13.2753" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ B Q ]" class="quadrangle"/>
+  <line x1="3.0000" y1="41.9706" x2="41.7058" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ A Q ]" class="quadrangle"/>
+  <line x1="35.1959" y1="47.0000" x2="20.6437" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ B P ]" class="quadrangle"/>
+  <line x1="3.0000" y1="3.0000" x2="47.0000" y2="31.8442" stroke="#e5c07b" stroke-width="0.15" data-id="[ U V ]" class="golden"/>
+  <circle cx="25.0000" cy="25.0000" r="4.3750" fill="none" stroke="#61afef" stroke-width="0.18" data-id="( C B )" class="vesica"/>
+  <circle cx="25.0000" cy="25.0000" r="8.7500" fill="none" stroke="#61afef" stroke-width="0.18" data-id="( C Q )" class="vesica"/>
+  <circle cx="25.0000" cy="25.0000" r="17.5000" fill="none" stroke="#e5c07b" stroke-width="0.18" stroke-dasharray="0.9,0.5" data-id="( C D )" class="golden"/>
+  <circle cx="16.2500" cy="25.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="A" class="given aperture"/>
+  <circle cx="25.0000" cy="25.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="C" class="given aperture"/>
+  <circle cx="29.3750" cy="25.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="B" class="given aperture"/>
+  <circle cx="25.0000" cy="7.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="P" class="given"/>
+  <circle cx="25.0000" cy="16.2500" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="Q" class="given"/>
+  <circle cx="22.8125" cy="11.8750" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="U" class="keystone"/>
+  <circle cx="26.7500" cy="14.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V" class="keystone"/>
+  <circle cx="42.5000" cy="25.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="D" class="golden_stop"/>
+</svg>

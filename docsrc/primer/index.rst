@@ -5,28 +5,70 @@
 Zero-Context Primer
 ===================
 
-The Mark I Primer opens without characters, numerals, or cultural iconography. Every symbol and operational instruction is earned constructively from incidence and equidistance.
+All six Mark I Primer plates (``P0``–``P5``) are constructed in ``geometor.model`` with **zero floating-point coordinates** and verified via Rational Trigonometry invariants prior to ``50 mm × 50 mm`` SVG mask serialization (:mod:`geometor.elementarium.plates`). No natural-language glyphs or Hindu-Arabic numerals appear on any plate.
 
-Plate 0: The Vesica Keystone
-----------------------------
+Plate P0 (``T0``) — Vesica Keystone & Rail Gauge
+------------------------------------------------
 
 .. image:: /_static/plates/plate_0_keystone.svg
-   :alt: Plate 0 Vesica Keystone 50mm x 50mm Reticle
+   :alt: Plate 0 Vesica Keystone Reticle
+   :width: 320px
    :align: center
 
-Constructed strictly in ``geometor.model`` over :math:`\mathbb{Q}(\sqrt{3}, \sqrt{5})` with zero floating-point approximations (:func:`~geometor.elementarium.bench.build_keystone_plate_model`), ``Plate 0`` establishes:
+- **Number Field**: :math:`\mathbb{Q}(\sqrt{3}, \sqrt{5})` (:func:`~geometor.elementarium.bench.build_keystone_plate_model`).
+- **Invariants**: :math:`Q(A,B) = Q(A,C) = 1`, equilateral vertex spread :math:`s = \frac{3}{4}`, bisector spread :math:`S = 1`, golden axial stops :math:`\Phi^{-1} = \frac{\sqrt{5}-1}{2}` and :math:`\Phi = \frac{1+\sqrt{5}}{2}` calibrating the Mark I kinematic rail.
 
-- Fundamental aperture pair :math:`A(0,0)` and :math:`B(1,0)` defining unit quadrance :math:`Q(A,B) = 1`.
-- Equilateral Vesica poles :math:`C` and :math:`D` with exact vertex spread :math:`s = \frac{3}{4}`.
-- Orthogonal bisector :math:`[CD]` meeting :math:`[AB]` at midpoint :math:`M(\frac{1}{2}, 0)` with exact line spread :math:`S = 1`.
-- Golden section stops :math:`\Phi^{-1}(\frac{\sqrt{5}-1}{2}, 0)` and :math:`\Phi(\frac{1+\sqrt{5}}{2}, 0)` calibrating the axial stations of the Mark I optical bench.
+Plate P1 (``T1``) — Collimation & Harmonic Cross-Ratio Lock
+-----------------------------------------------------------
 
-Initial Plate Sequence (``P0``–``P5``)
---------------------------------------
+.. image:: /_static/plates/plate_1_harmonic.svg
+   :alt: Plate 1 Complete Quadrangle Harmonic Reticle
+   :width: 320px
+   :align: center
 
-- **P0 (`T0`) — Vesica Keystone & Rail Proportion Gauge**: Establishes unit chord, orthogonality, :math:`\phi`, and two-stage collimation geometry.
-- **P1 (`T1`) — Collimation & Focal Lock**: Concentric Vernier target confirming paraxial collimation at station :math:`u\phi^2`.
-- **P2 (`T1`) — Quadrance, Spread & Deductive Implication**: Visual syntax for *Given* :math:`\rightarrow` *Construct* :math:`\rightarrow` *Invariant*, natural integers, and :math:`Q_1 + Q_2 = Q_3`.
-- **P3 (`T1`) — The Brewster Polarization Key**: Geometric ray construction for dielectric reflection at spread :math:`s_B = \frac{n^2}{1 + n^2}`, instructing the observer to incline two glass flats at :math:`55.56^\circ`.
-- **P4 (`T2`) — Birefringent Azimuth & Metrological Standard**: Four-azimuth slow-axis calibration sectors invisible under unpolarized light, anchoring units to :math:`\text{SiO}_2`.
-- **P5 (`T3`) — Combinatorial Vernier & Symbolic DAG Seed**: Dual-mask optical reduction rules and fiduciary bit-lattice for reconstructing the ``G.1``–``G.601`` geometric canon.
+- **Number Field**: :math:`\mathbb{Q}` (:func:`~geometor.elementarium.plates.build_p1_harmonic_model`).
+- **Invariants**: Concentric Vernier focus circles paired with a straightedge-only complete quadrangle generating the exact projective harmonic conjugate :math:`(A, B; C, D) = -1` (:math:`A=-\frac{1}{2}, C=0, B=\frac{1}{4} \implies D=1`).
+
+Plate P2 (``T1``) — Orthogonal Quadrance & Ratio Lattice
+--------------------------------------------------------
+
+.. image:: /_static/plates/plate_2_quadrance.svg
+   :alt: Plate 2 Orthogonal Quadrance Reticle
+   :width: 320px
+   :align: center
+
+- **Number Field**: :math:`\mathbb{Q}` (:func:`~geometor.elementarium.plates.build_p2_quadrance_model`).
+- **Invariants**: Right triangle with leg quadrances :math:`Q_x : Q_y : Q_h = 9 : 16 : 25` (:math:`Q_x + Q_y = Q_h`), compass-dropped altitude :math:`[OH]` (:math:`S = 1`), and discrete aperture tallies establishing natural integers ``1..5``.
+
+Plate P3 (``T1``) — The Brewster Polarization Key
+-------------------------------------------------
+
+.. image:: /_static/plates/plate_3_brewster.svg
+   :alt: Plate 3 Brewster Orthogonality Reticle
+   :width: 320px
+   :align: center
+
+- **Number Field**: :math:`\mathbb{Q}` (:func:`~geometor.elementarium.plates.build_p3_brewster_model`).
+- **Invariants**: Incident ray at fused-silica slope :math:`n_D = \frac{2917}{2000}` (normal spread :math:`s_B = \frac{8\,508\,889}{12\,508\,889}`). Proves symbolically that the reflected and refracted rays satisfy :math:`S(\text{Refl}, \text{Refr}) = 1` (:math:`90^\circ`), giving a purely geometric construction of Brewster's angle without angular degrees.
+
+Plate P4 (``T2``) — Dual-Azimuth Birefringent Canon
+---------------------------------------------------
+
+.. image:: /_static/plates/plate_4_birefringent.svg
+   :alt: Plate 4 Dual-Azimuth Birefringent Waveplate
+   :width: 320px
+   :align: center
+
+- **Number Field**: :math:`\mathbb{Q}\!\left(\sqrt{5}, \sqrt{10 - 2\sqrt{5}}\right)` (:func:`~geometor.elementarium.plates.build_p4_birefringent_model`).
+- **Invariants**: Completely transparent under unpolarized ``T1`` light. Crossed Brewster analyzers reveal Ptolemy's inscribed pentagon & pentagram (:math:`Q_{\text{diag}}/Q_{\text{side}} = \phi^2`) on **Channel A** (:math:`\psi = 45^\circ`, ``280 nm``) and harmonic shells (``1:2:3:5``) on **Channel B** (:math:`\psi = 0^\circ`, ``560 nm``).
+
+Plate P5 (``T3``) — Hexagonal DAG Seed & 49-Bit Fiduciary Matrix
+----------------------------------------------------------------
+
+.. image:: /_static/plates/plate_5_dag_seed.svg
+   :alt: Plate 5 Hexagonal DAG Seed and 49-Bit Fiduciary Ring
+   :width: 320px
+   :align: center
+
+- **Number Field**: :math:`\mathbb{Q}(\sqrt{3})` (:func:`~geometor.elementarium.plates.build_p5_dag_seed_model`).
+- **Invariants**: Seven compass-stepped hexagonal lattice nodes encoding the Euclidean bootstrap dependency graph (``I.1``, ``I.2``, ``I.3``, ``I.9``, ``I.10``, ``I.11``, ``I.47``) surrounded by a 49-sector (:math:`7 \times 7`) binary adjacency ring with 11 active apertures matching the 11 interior chords.

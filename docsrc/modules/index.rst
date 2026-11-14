@@ -5,10 +5,12 @@
 Modules
 =======
 
-``geometor.elementarium`` follows the GEOMETOR Mixin Architecture, separating optical tier physics, Mark I bench geometry, and Primer reticle export into composable modules:
+``geometor.elementarium`` follows the GEOMETOR Mixin Architecture, separating optical tier definitions, Fresnel/Jones physics, mechanical CAD/BOM design, Mark I bench geometry, and exact Primer reticle synthesis:
 
-- :mod:`geometor.elementarium` — Public package interface exporting :class:`~geometor.elementarium.elementarium.Elementarium`, :data:`~geometor.elementarium.tiers.TIERS`, :data:`~geometor.elementarium.bench.DEFAULT_MARK_I_BENCH`, :data:`~geometor.elementarium.plates.PRIMER_PLATES`, :func:`~geometor.elementarium.bench.build_keystone_plate_model`, and :func:`~geometor.elementarium.plates.export_plate_svg`.
+- :mod:`geometor.elementarium` — Public package interface exporting :class:`~geometor.elementarium.elementarium.Elementarium` and all exact symbolic builders and optical solvers.
 - :mod:`geometor.elementarium.tiers` — :class:`~geometor.elementarium.tiers.OpticalTier` specifications, exact fused-silica Brewster spread (:func:`~geometor.elementarium.tiers.brewster_spread`), and :class:`~geometor.elementarium.tiers.TiersMixin`.
-- :mod:`geometor.elementarium.bench` — :class:`~geometor.elementarium.bench.MarkIBenchSpec` golden-station rail geometry, exact float-free ``geometor.model`` Keystone builder (:func:`~geometor.elementarium.bench.build_keystone_plate_model`), and :class:`~geometor.elementarium.bench.BenchMixin`.
-- :mod:`geometor.elementarium.plates` — :class:`~geometor.elementarium.plates.PrimerPlate` sequence (``P0``–``P5``), 1:1 ``50 mm × 50 mm`` SVG reticle serializer (:func:`~geometor.elementarium.plates.render_keystone_svg`), and :class:`~geometor.elementarium.plates.PlatesMixin`.
-- :mod:`geometor.elementarium.cli` — Rich command-line interface (``status``, ``tiers``, ``plates``, ``export-masks``).
+- :mod:`geometor.elementarium.optics` — Exact rational Brewster s-reflectances (:func:`~geometor.elementarium.optics.brewster_s_reflectance_exact`, :func:`~geometor.elementarium.optics.brewster_plate_s_reflectance_exact`), general Fresnel equations (:func:`~geometor.elementarium.optics.fresnel_reflectance`), Jones birefringence (:func:`~geometor.elementarium.optics.birefringent_transmission`), paraxial blur (:func:`~geometor.elementarium.optics.paraxial_blur_mm`), and :class:`~geometor.elementarium.optics.OpticsMixin`.
+- :mod:`geometor.elementarium.bench` — :class:`~geometor.elementarium.bench.MarkIBenchSpec` golden-station rail geometry (:math:`z_k = u\phi^k`), exact ``Plate 0`` Keystone builder (:func:`~geometor.elementarium.bench.build_keystone_plate_model`), and :class:`~geometor.elementarium.bench.BenchMixin`.
+- :mod:`geometor.elementarium.design` — 11-item Mark I Bill of Materials (:data:`~geometor.elementarium.design.MARK_I_BOM`), dimensioned CAD blueprint SVG generator (:func:`~geometor.elementarium.design.export_bench_blueprint_svg`), and :class:`~geometor.elementarium.design.DesignMixin`.
+- :mod:`geometor.elementarium.plates` — Exact float-free ``geometor.model`` builders for ``P0``–``P5`` (:func:`~geometor.elementarium.plates.build_plate_model`), ``50 mm × 50 mm`` reticle SVG exporters (:func:`~geometor.elementarium.plates.export_all_plates`), and Virtual Prototype data bundler (:func:`~geometor.elementarium.plates.export_prototype_data_js`).
+- :mod:`geometor.elementarium.cli` — Rich command-line interface (``status``, ``tiers``, ``plates``, ``bom``, ``prototype``, ``export-masks --all``).

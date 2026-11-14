@@ -37,6 +37,7 @@ class MarkIBenchSpec:
     reticle_size_mm: sp.Rational
     unit_chord_mm: sp.Rational
     refractive_index: sp.Rational
+    rail_length_mm: sp.Rational = sp.Rational(180, 1)
 
     @property
     def collimator_station_mm(self) -> sp.Expr:
@@ -52,6 +53,11 @@ class MarkIBenchSpec:
     def analyzer_station_mm(self) -> sp.Expr:
         """Exact Brewster analyzer stage distance u * phi^3 in millimeters."""
         return sp.expand(self.unit_chord_mm * PHI**3)
+
+    @property
+    def screen_station_mm(self) -> sp.Expr:
+        """Exact ground-silica projection screen datum u * phi^4 in millimeters."""
+        return sp.expand(self.unit_chord_mm * PHI**4)
 
     @property
     def brewster_spread(self) -> sp.Expr:
