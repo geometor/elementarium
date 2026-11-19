@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import html
 import json
 import math
 from pathlib import Path
@@ -450,7 +451,7 @@ def render_plate_svg(plate_id: str) -> str:
     for elem, info in model.items():
         if info.guide:
             continue
-        el_id = info.ID or ""
+        el_id = html.escape(info.ID or "", quote=True)
         classes_str = " ".join(info.classes)
 
         if isinstance(elem, spg.Circle):

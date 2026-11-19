@@ -1,5 +1,6 @@
 :navigation: header
 :order: 95
+:nav_title: Modules
 
 =======
 Modules

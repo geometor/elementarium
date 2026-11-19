@@ -4,7 +4,7 @@
   <line x1="3.0000" y1="32.0000" x2="47.0000" y2="32.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ O X3 ]" class="axis"/>
   <line x1="18.0000" y1="47.0000" x2="18.0000" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ O Y4 ]" class="bisector"/>
   <line x1="45.5250" y1="47.0000" x2="9.5250" y2="3.2000" stroke="#5c7089" stroke-width="0.15" data-id="[ X3 Y4 ]" class="vesica"/>
-  <polygon points="18.0000,32.0000 31.1250,32.0000 18.0000,14.5000" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="0.22" data-id="< O X3 Y4 >" class="equilateral"/>
+  <polygon points="18.0000,32.0000 31.1250,32.0000 18.0000,14.5000" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="0.22" data-id="&lt; O X3 Y4 &gt;" class="equilateral"/>
   <line x1="3.0000" y1="46.4000" x2="46.8000" y2="10.4000" stroke="#e5c07b" stroke-width="0.15" data-id="[ O H ]" class="golden"/>
   <circle cx="18.0000" cy="32.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="O" class="given aperture"/>
   <circle cx="31.1250" cy="32.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="X3" class="given aperture"/>
