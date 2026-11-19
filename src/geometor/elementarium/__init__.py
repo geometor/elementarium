@@ -61,6 +61,7 @@ from .plates import (
     render_keystone_svg,
     render_plate_svg,
 )
+from .sphinx_ext import VALID_PRESETS, render_viewer_html
 from .tiers import (
     FUSED_SILICA_ND,
     TIERS,
@@ -81,6 +82,7 @@ __all__ = [
     "PHI",
     "PRIMER_PLATES",
     "TIERS",
+    "VALID_PRESETS",
     "BenchMixin",
     "BomItem",
     "CadMixin",
@@ -117,5 +119,6 @@ __all__ = [
     "render_cad_studio_png",
     "render_keystone_svg",
     "render_plate_svg",
+    "render_viewer_html",
     "run_cli",
 ]

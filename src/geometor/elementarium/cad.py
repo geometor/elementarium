@@ -92,6 +92,9 @@ class SolidMesh:
     explode_offset: Vec3
     vertices: list[Vec3]
     triangles: list[Tri]
+    station_group: str = "rail"
+    kinematic_role: str = "static"
+    pivot_mm: Vec3 = (0.0, 0.0, OPTICAL_CENTER_Z_MM)
 
     def bounds(self) -> tuple[Vec3, Vec3]:
         """Return axis-aligned bounding box ``(min_xyz, max_xyz)`` in millimeters."""
@@ -312,6 +315,68 @@ def _v_rider_profile_xz(stem_half_w: float, top_z: float) -> list[Vec2]:
     ]
 
 
+def _planoconvex_lens_y(
+    radius_mm: float,
+    y_back: float,
+    edge_thick_mm: float,
+    curv_radius_mm: float,
+    z_center: float,
+    n_seg: int = 28,
+    n_dome_rings: int = 5,
+) -> tuple[list[Vec3], list[Tri]]:
+    """Construct a manifold watertight planoconvex lens along +Y centered at (0, *, z_center)."""
+    y_edge = y_back + edge_thick_mm
+    sag = curv_radius_mm - math.sqrt(curv_radius_mm * curv_radius_mm - radius_mm * radius_mm)
+    y_apex = y_edge + sag
+    y_sphere_center = y_apex - curv_radius_mm
+
+    verts: list[Vec3] = [(0.0, y_back, z_center)]  # idx 0: rear center
+
+    def add_ring(r: float, y_pos: float) -> int:
+        start = len(verts)
+        for i in range(n_seg):
+            ang = 2.0 * math.pi * i / n_seg
+            verts.append((r * math.cos(ang), y_pos, z_center + r * math.sin(ang)))
+        return start
+
+    ring_back = add_ring(radius_mm, y_back)
+    ring_edge = add_ring(radius_mm, y_edge)
+
+    dome_rings: list[int] = [ring_edge]
+    for m in range(1, n_dome_rings + 1):
+        frac = 1.0 - (m / (n_dome_rings + 1))
+        r_m = radius_mm * frac
+        y_m = y_sphere_center + math.sqrt(curv_radius_mm * curv_radius_mm - r_m * r_m)
+        dome_rings.append(add_ring(r_m, y_m))
+
+    idx_apex = len(verts)
+    verts.append((0.0, y_apex, z_center))
+
+    tris: list[Tri] = []
+    # Rear flat disk (outward normal -Y)
+    for i in range(n_seg):
+        j = (i + 1) % n_seg
+        tris.append((0, ring_back + i, ring_back + j))
+
+    # Cylindrical rim + spherical dome quad strips (outward normal +R / +Y)
+    strip_rings = [ring_back, *dome_rings]
+    for r_idx in range(len(strip_rings) - 1):
+        ra = strip_rings[r_idx]
+        rb = strip_rings[r_idx + 1]
+        for i in range(n_seg):
+            j = (i + 1) % n_seg
+            tris.append((ra + i, rb + i, rb + j))
+            tris.append((ra + i, rb + j, ra + j))
+
+    # Front dome cap around apex (outward normal +Y)
+    last_ring = dome_rings[-1]
+    for i in range(n_seg):
+        j = (i + 1) % n_seg
+        tris.append((idx_apex, last_ring + j, last_ring + i))
+
+    return verts, tris
+
+
 def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> list[SolidMesh]:
     """Generate the complete 1:1 millimeter watertight 3D CAD assembly for Mark I.
 
@@ -348,7 +413,6 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
         (-40.0, 21.0),
     ]
     rv, rt = _extrude_xz_profile(rail_profile, -20.0, 160.0)
-    # Add raised golden station index nibs along the side datum ledge
     rail_sub = [(rv, rt)]
     for st_y in (y0, y1, y2, y3, y4):
         nib_prof = [(31.0, 23.5), (36.5, 23.5), (36.5, 25.2), (31.0, 25.2)]
@@ -364,6 +428,9 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(0.0, 0.0, -32.0),
             vertices=rv_all,
             triangles=rt_all,
+            station_group="rail",
+            kinematic_role="static",
+            pivot_mm=(0.0, 70.0, 12.0),
         )
     )
 
@@ -383,6 +450,9 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(-36.0, -22.0, 18.0),
             vertices=kv,
             triangles=kt,
+            station_group="z0",
+            kinematic_role="static",
+            pivot_mm=(0.0, y0, z_opt),
         )
     )
 
@@ -399,18 +469,21 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(-36.0, -22.0, 68.0),
             vertices=p0v,
             triangles=p0t,
+            station_group="z0",
+            kinematic_role="static",
+            pivot_mm=(0.0, y0, z_opt),
         )
     )
 
     # 3. MK1-03: Z1 Collimator Singlet Slip-Ring (at Y1 = 32.361 mm)
     l_ped = _extrude_xz_profile(_v_rider_profile_xz(6.0, z_opt - 21.0), y1 - 6.5, y1 + 6.5)
-    n_seg = 24
+    n_seg = 28
     l_out = [
         (math.cos(2 * math.pi * i / n_seg) * 23.0, z_opt + math.sin(2 * math.pi * i / n_seg) * 23.0)
         for i in range(n_seg)
     ]
     l_in = [
-        (math.cos(2 * math.pi * i / n_seg) * 18.0, z_opt + math.sin(2 * math.pi * i / n_seg) * 18.0)
+        (math.cos(2 * math.pi * i / n_seg) * 18.2, z_opt + math.sin(2 * math.pi * i / n_seg) * 18.2)
         for i in range(n_seg)
     ]
     l_ring = _extrude_hollow_ring_xz(l_out, l_in, y1 - 4.0, y1 + 4.0)
@@ -425,55 +498,94 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(36.0, -8.0, 22.0),
             vertices=lv,
             triangles=lt,
+            station_group="z1",
+            kinematic_role="slide_z1",
+            pivot_mm=(0.0, y1, z_opt),
         )
     )
 
-    # Fused-Silica Singlet Lens L1
-    lens_poly = [
-        (math.cos(2 * math.pi * i / n_seg) * 19.05, z_opt + math.sin(2 * math.pi * i / n_seg) * 19.05)
-        for i in range(n_seg)
-    ]
-    l1v, l1t = _extrude_xz_profile(lens_poly, y1 - 2.2, y1 + 2.2)
+    # Curved Planoconvex Fused-Silica Singlet Lens L1
+    l1v, l1t = _planoconvex_lens_y(
+        radius_mm=19.05,
+        y_back=y1 - 2.0,
+        edge_thick_mm=2.2,
+        curv_radius_mm=28.0,
+        z_center=z_opt,
+        n_seg=28,
+        n_dome_rings=5,
+    )
     meshes.append(
         SolidMesh(
             part_id="optic_l1_singlet_silica",
             name="L1 Planoconvex Fused-Silica Singlet (Dia 38.1 mm)",
             material="silica",
-            color_rgb=(0.30, 0.76, 0.98),
-            opacity=0.45,
+            color_rgb=(0.30, 0.78, 0.98),
+            opacity=0.46,
             explode_offset=(36.0, -8.0, 68.0),
             vertices=l1v,
             triangles=l1t,
+            station_group="z1",
+            kinematic_role="slide_z1",
+            pivot_mm=(0.0, y1, z_opt),
         )
     )
 
-    # 4. MK1-04: Z2 Rotary Reticle Stator & Rotor Stage (at Y2 = 52.361 mm)
-    r_ped = _extrude_xz_profile(_v_rider_profile_xz(8.5, z_opt - 33.5), y2 - 8.0, y2 + 8.0)
-    n_oct = 16
-    r_out = [
-        (math.cos(2 * math.pi * i / n_oct) * 37.0, z_opt + math.sin(2 * math.pi * i / n_oct) * 37.0)
-        for i in range(n_oct)
-    ]
-    r_in = [
-        (math.cos(2 * math.pi * i / n_oct) * 28.5, z_opt + math.sin(2 * math.pi * i / n_oct) * 28.5)
-        for i in range(n_oct)
-    ]
-    r_ring = _extrude_hollow_ring_xz(r_out, r_in, y2 - 5.0, y2 + 5.0)
-    rv2, rt2 = _merge_submeshes([r_ped, r_ring])
+    # 4a. MK1-04: Z2 Stationary Stator Saddle & Pedestal (at Y2 = 52.361 mm)
+    r_ped = _extrude_xz_profile(_v_rider_profile_xz(9.0, z_opt - 35.0), y2 - 8.0, y2 + 8.0)
+    stator_yoke: list[Vec2] = []
+    # Lower 210-deg circular cradle (-15 deg to -165 deg via bottom) holding the ZrO2 rotor
+    n_arc = 14
+    for i in range(n_arc + 1):
+        ang = math.radians(-15.0 - 150.0 * i / n_arc)
+        stator_yoke.append((math.cos(ang) * 39.0, z_opt + math.sin(ang) * 39.0))
+    for i in range(n_arc, -1, -1):
+        ang = math.radians(-15.0 - 150.0 * i / n_arc)
+        stator_yoke.append((math.cos(ang) * 34.2, z_opt + math.sin(ang) * 34.2))
+    r_yoke = _extrude_xz_profile(stator_yoke, y2 - 5.5, y2 + 5.5)
+    rv2, rt2 = _merge_submeshes([r_ped, r_yoke])
     meshes.append(
         SolidMesh(
             part_id="mk1_04_rotary_reticle_stage",
-            name="MK1-04 Z2 Bronze/ZrO2 Rotary Reticle Stage",
-            material="bronze",
-            color_rgb=(0.76, 0.56, 0.25),
+            name="MK1-04 Z2 Rotary Stator & ZrO2 Race",
+            material="anodized",
+            color_rgb=(0.24, 0.29, 0.38),
             opacity=1.0,
-            explode_offset=(-38.0, 6.0, 24.0),
+            explode_offset=(-38.0, 6.0, 20.0),
             vertices=rv2,
             triangles=rt2,
+            station_group="z2",
+            kinematic_role="static",
+            pivot_mm=(0.0, y2, z_opt),
         )
     )
 
-    # Quartz Reticle Slide seated in Z2
+    # 4b. MK1-04R: Rotatable 16-Facet Phosphor-Bronze Vernier Rotor Ring
+    n_knurl = 32
+    rot_out: list[Vec2] = []
+    rot_in: list[Vec2] = []
+    for i in range(n_knurl):
+        ang = 2.0 * math.pi * i / n_knurl
+        r_knurl = 33.8 if (i % 2 == 0) else 32.4
+        rot_out.append((math.cos(ang) * r_knurl, z_opt + math.sin(ang) * r_knurl))
+        rot_in.append((math.cos(ang) * 26.8, z_opt + math.sin(ang) * 26.8))
+    rot_v, rot_t = _extrude_hollow_ring_xz(rot_out, rot_in, y2 - 4.2, y2 + 4.2)
+    meshes.append(
+        SolidMesh(
+            part_id="mk1_04_zro2_rotor",
+            name="MK1-04R Z2 Bronze/ZrO2 Vernier Rotor Ring",
+            material="bronze",
+            color_rgb=(0.82, 0.60, 0.26),
+            opacity=1.0,
+            explode_offset=(-38.0, 6.0, 48.0),
+            vertices=rot_v,
+            triangles=rot_t,
+            station_group="z2",
+            kinematic_role="spin_z2",
+            pivot_mm=(0.0, y2, z_opt),
+        )
+    )
+
+    # Quartz Reticle Slide seated inside the spinning Z2 Rotor
     p_z2 = _extrude_xz_profile(p0_prof, y2 - 1.0, y2 + 1.0)
     meshes.append(
         SolidMesh(
@@ -482,9 +594,12 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             material="silica",
             color_rgb=(0.32, 0.90, 0.56),
             opacity=0.50,
-            explode_offset=(-38.0, 6.0, 74.0),
+            explode_offset=(-38.0, 6.0, 82.0),
             vertices=p_z2[0],
             triangles=p_z2[1],
+            station_group="z2",
+            kinematic_role="spin_z2",
+            pivot_mm=(0.0, y2, z_opt),
         )
     )
 
@@ -512,40 +627,59 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(38.0, 18.0, 24.0),
             vertices=bv,
             triangles=bt,
+            station_group="z3",
+            kinematic_role="static",
+            pivot_mm=(0.0, y3, z_opt),
         )
     )
 
-    # Inclined Fused-Silica Brewster Flats B3a & B3b (tilted 55.564 deg from normal, axially separated)
+    # Inclined Fused-Silica Brewster Flats B3a (Polarizer) & B3b (Rotatable Crossed Analyzer)
     flat_local = _extrude_xz_profile(
         [(-18.0, -19.5), (18.0, -19.5), (18.0, 19.5), (-18.0, 19.5)],
         -1.0,
         1.0,
     )
-    # Surface normal tilted 55.564 deg from Y-axis -> rotate around X by 90 - 55.564 = 34.436 deg
     tilt_from_vertical = 90.0 - spec.brewster_angle_deg
     b3a_v = _rotate_translate(
         flat_local[0],
         rx_deg=tilt_from_vertical,
         translate=(0.0, y3 - 12.4, z_opt),
     )
-    # Crossed Analyzer B3b rotated 90 deg around optical Y-axis with disjoint axial envelope!
+    meshes.append(
+        SolidMesh(
+            part_id="optic_b3a_polarizer_silica",
+            name="B3a Brewster Polarizer Flat (55.564 deg SiO2)",
+            material="silica",
+            color_rgb=(0.68, 0.50, 0.98),
+            opacity=0.48,
+            explode_offset=(38.0, 8.0, 68.0),
+            vertices=b3a_v,
+            triangles=list(flat_local[1]),
+            station_group="z3",
+            kinematic_role="drop_z3",
+            pivot_mm=(0.0, y3 - 12.4, z_opt),
+        )
+    )
+
     b3b_v = _rotate_translate(
         flat_local[0],
         rx_deg=tilt_from_vertical,
         ry_deg=90.0,
         translate=(0.0, y3 + 12.4, z_opt),
     )
-    b3_all_v, b3_all_t = _merge_submeshes([(b3a_v, flat_local[1]), (b3b_v, flat_local[1])])
     meshes.append(
         SolidMesh(
-            part_id="optic_b3_brewster_flats",
-            name="B3a/B3b Crossed Fused-Silica Brewster Flats (55.564 deg)",
+            part_id="optic_b3b_analyzer_silica",
+            name="B3b Crossed Brewster Analyzer Flat (55.564 deg SiO2)",
             material="silica",
-            color_rgb=(0.76, 0.52, 0.98),
+            color_rgb=(0.82, 0.48, 0.96),
             opacity=0.48,
-            explode_offset=(38.0, 18.0, 74.0),
-            vertices=b3_all_v,
-            triangles=b3_all_t,
+            explode_offset=(38.0, 26.0, 78.0),
+            vertices=b3b_v,
+            triangles=list(flat_local[1]),
+            station_group="z3",
+            kinematic_role="twist_b3b",
+            pivot_mm=(0.0, y3 + 12.4, z_opt),
         )
     )
 
@@ -565,6 +699,9 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(0.0, 32.0, 20.0),
             vertices=sv,
             triangles=st,
+            station_group="z4",
+            kinematic_role="static",
+            pivot_mm=(0.0, y4, z_opt),
         )
     )
 
@@ -581,6 +718,9 @@ def build_mark_i_cad_assembly(spec: MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> li
             explode_offset=(0.0, 32.0, 76.0),
             vertices=scv,
             triangles=sct,
+            station_group="z4",
+            kinematic_role="static",
+            pivot_mm=(0.0, y4, z_opt),
         )
     )
 
@@ -624,7 +764,7 @@ def export_cad_package(output_dir: Path) -> dict[str, Path]:
             [
                 f"newmtl {m.part_id}",
                 f"Kd {r:.4f} {g:.4f} {b:.4f}",
-                f"Ks 0.35 0.35 0.35",
+                "Ks 0.35 0.35 0.35",
                 f"d {m.opacity:.3f}",
                 "",
             ]
@@ -642,7 +782,7 @@ def export_cad_package(output_dir: Path) -> dict[str, Path]:
     written["mtl"] = mtl_path.resolve()
     written["obj"] = obj_path.resolve()
 
-    # 3. Compact JSON/JS mesh bundle for the interactive Exploded-View CAD Inspector
+    # 3. Compact JSON/JS mesh bundle for the interactive 3D Component & Studio Viewer
     js_payload = {
         "units": "mm",
         "optical_center_z_mm": OPTICAL_CENTER_Z_MM,
@@ -651,6 +791,9 @@ def export_cad_package(output_dir: Path) -> dict[str, Path]:
                 "part_id": m.part_id,
                 "name": m.name,
                 "material": m.material,
+                "station_group": m.station_group,
+                "kinematic_role": m.kinematic_role,
+                "pivot_mm": [round(c, 3) for c in m.pivot_mm],
                 "is_mechanical": m.part_id.startswith("mk1_"),
                 "stl_file": f"stl/{m.part_id}.stl" if m.part_id.startswith("mk1_") else None,
                 "color_rgb": [round(c, 3) for c in m.color_rgb],

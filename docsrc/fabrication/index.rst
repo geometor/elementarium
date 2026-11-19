@@ -5,33 +5,16 @@
 3D CAD & Fabrication
 ====================
 
-The **Elementarium Mark I** mechanical chassis and optical mounts are parameterized directly from :class:`~geometor.elementarium.bench.MarkIBenchSpec` as watertight millimeter triangle meshes (:mod:`geometor.elementarium.cad`), Wavefront multi-material assemblies (``.obj`` / ``.mtl``), and live parametric CAD scripts for **IngeTrazo** and **FreeCAD**.
+The **Elementarium Mark I** mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from :class:`~geometor.elementarium.bench.MarkIBenchSpec` as watertight millimeter triangle meshes (:mod:`geometor.elementarium.cad`) rendered interactively via the ``.. elementarium-3d::`` directive (:mod:`geometor.elementarium.sphinx_ext`).
 
-Interactive 3D CAD & Exploded STL Inspector
--------------------------------------------
+Interactive 3D Component & Optical Activity Studio
+--------------------------------------------------
 
-Use the **Explode Kinematic Kit** slider (`0%`–`100%`) below to inspect how each male :math:`90^\circ` kinematic V-rider seats onto the golden-ratio optical rail (`MK1-01`) along optical centerline :math:`Z_{\text{opt}} = 64.0\text{ mm}`, toggle wireframe mesh topology, or download individual binary ``.stl`` files directly from the part tree:
+Select any component preset (**Full Bench**, **MK1-01 Rail**, **Z0 Keystone**, **Z1 Collimator**, **Z2 Rotary Stage**, **Z3 Brewster**, or **Z4 Screen**; keys ``1``–``7``), switch activity choreography (**Cold-Boot Cycle**, **Wave & ZrO₂ Rotor**, or **Kinematic V-Rail Assembly**), or press ``F`` to pop out into full-screen **Theater Mode**:
 
-.. raw:: html
-
-   <div style="margin: 0 0 12px 0; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
-     <a href="../_static/fabrication/mark_i_assembly.obj" download
-        style="background:#111b2d; color:#4ade80; border:1px solid #4ade80; padding:6px 12px;
-               border-radius:4px; font-family:monospace; font-size:0.82rem; text-decoration:none;">
-       ⬇ Download Full Assembly (.OBJ)
-     </a>
-     <a href="../_static/fabrication/cad_viewer.html" target="_blank" rel="noopener"
-        style="background:#111b2d; color:#38bdf8; border:1px solid #38bdf8; padding:6px 12px;
-               border-radius:4px; font-family:monospace; font-size:0.82rem; text-decoration:none;">
-       ↗ Open Full-Screen 3D CAD Inspector
-     </a>
-   </div>
-   <div style="border: 1px solid #243552; border-radius: 8px; overflow: hidden; background: #05080f; margin-bottom: 24px;">
-     <iframe src="../_static/fabrication/cad_viewer.html"
-             title="Elementarium Mark I 3D CAD Assembly and Exploded STL Inspector"
-             style="width: 100%; height: 590px; border: 0; display: block;"
-             loading="lazy"></iframe>
-   </div>
+.. elementarium-3d:: full_bench
+   :mode: cold_boot
+   :height: 650px
 
 Assembled & Exploded Studio Plates
 ----------------------------------
@@ -42,7 +25,7 @@ Z-buffered studio plates rendered directly from :func:`~geometor.elementarium.ca
    :alt: Elementarium Mark I Assembled 3D CAD Studio Render
    :align: center
 
-   **Assembled Benchtop Configuration** (`explode = 0.0`): ``Z0`` *Vesica Keystone* (amber quartz, front-left) through ``Z1`` *Singlet Collimator*, ``Z2`` *Bronze/ZrO₂ Rotary Reticle Stage*, ``Z3`` *Open-Top Crossed Brewster U-Cradle* (:math:`55.564^\circ`), and ``Z4`` *Ground-Silica Projection Screen* (`137.082 mm`).
+   **Assembled Benchtop Configuration** (`explode = 0.0`): ``Z0`` *Vesica Keystone* (amber quartz, front-left) through ``Z1`` *Planoconvex Singlet Collimator*, ``Z2`` *Knurled Bronze/ZrO₂ Rotary Reticle Stage*, ``Z3`` *Open-Top Crossed Brewster U-Cradle* (:math:`55.564^\circ`), and ``Z4`` *Ground-Silica Projection Screen* (`137.082 mm`).
 
 .. figure:: /_static/fabrication/mark_i_exploded_studio.png
    :alt: Elementarium Mark I Exploded Kinematic Kit 3D Render
@@ -53,11 +36,11 @@ Z-buffered studio plates rendered directly from :func:`~geometor.elementarium.ca
 Watertight Binary ``.stl`` Fabrication Kit
 ------------------------------------------
 
-All six mechanical parts are verified manifold watertight (:meth:`~geometor.elementarium.cad.SolidMesh.is_watertight`) in millimeter units for Track I benchtop prototyping (SLA photopolymer resin, SLS nylon, or 3-axis CNC 6061-T6 aluminum / black basalt). Every male V-rider incorporates ``0.15 mm`` flank clearance and ``0.35 mm`` apex relief above the :math:`z = 14.0\text{ mm}` V-groove root so carriers self-center purely on the :math:`90^\circ` flanks without bottoming out:
+All seven mechanical solids (stators, carriers, and rotatable Vernier rotor) are verified manifold watertight (:meth:`~geometor.elementarium.cad.SolidMesh.is_watertight`) in millimeter units for Track I benchtop prototyping (SLA photopolymer resin, SLS nylon, or 3-axis CNC 6061-T6 aluminum / black basalt), alongside the full multi-material `mark_i_assembly.obj <../_static/fabrication/mark_i_assembly.obj>`_:
 
 .. list-table::
    :header-rows: 1
-   :widths: 18 26 20 12 24
+   :widths: 20 26 18 11 25
 
    * - Binary STL File
      - Component & Station
@@ -73,22 +56,27 @@ All six mechanical parts are verified manifold watertight (:meth:`~geometor.elem
      - ``MK1-02`` ``Z0`` Keystone Reticle Carrier (``0.000 mm``)
      - ``58.0 × 12.0 × 78.15 mm``
      - ``13.95 cm³``
-     - Lay flat on ``+Y`` rear face (``Y`` along build Z) for support-free aperture window.
+     - Lay flat on ``+Y`` rear face for support-free aperture window.
    * - `mk1_03_collimator_mount.stl <../_static/fabrication/stl/mk1_03_collimator_mount.stl>`_
      - ``MK1-03`` ``Z1`` Singlet Slip-Ring (``32.361 mm``)
      - ``46.0 × 13.0 × 72.65 mm``
-     - ``10.56 cm³``
+     - ``10.39 cm³``
      - Lay flat on ``+Y`` rear face for concentric ``Ø38.1 mm`` bore roundness.
    * - `mk1_04_rotary_reticle_stage.stl <../_static/fabrication/stl/mk1_04_rotary_reticle_stage.stl>`_
-     - ``MK1-04`` ``Z2`` Rotary Reticle Stage (``52.361 mm``)
-     - ``74.0 × 16.0 × 86.65 mm``
-     - ``21.45 cm³``
-     - Lay flat on ``+Y`` stator face; bronze or SLA tough resin.
+     - ``MK1-04`` ``Z2`` Stationary Rotary Saddle Stator
+     - ``76.7 × 16.0 × 51.0 mm``
+     - ``9.02 cm³``
+     - Lay flat on ``+Y`` stator face; cradles the zirconia rotor race.
+   * - `mk1_04_zro2_rotor.stl <../_static/fabrication/stl/mk1_04_zro2_rotor.stl>`_
+     - ``MK1-04R`` ``Z2`` 16-Lobe Vernier Rotor Ring
+     - ``67.6 × 8.4 × 67.6 mm``
+     - ``9.88 cm³``
+     - Print flat on ``-Y`` face; phosphor bronze or tough SLA resin.
    * - `mk1_08_brewster_cradle.stl <../_static/fabrication/stl/mk1_08_brewster_cradle.stl>`_
      - ``MK1-08`` ``Z3`` Open-Top Brewster U-Cradle (``84.721 mm``)
      - ``52.0 × 49.0 × 67.65 mm``
      - ``41.99 cm³``
-     - Lay on ``-Y`` end face; open-top U-channel prints with zero internal supports.
+     - Lay on ``-Y`` end face; open-top U-channel prints without internal supports.
    * - `mk1_10_screen_holder.stl <../_static/fabrication/stl/mk1_10_screen_holder.stl>`_
      - ``MK1-10`` ``Z4`` Ground-Silica Screen Frame (``137.082 mm``)
      - ``82.0 × 14.0 × 90.15 mm``

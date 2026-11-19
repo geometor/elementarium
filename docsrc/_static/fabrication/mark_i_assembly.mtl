@@ -20,12 +20,17 @@ Ks 0.35 0.35 0.35
 d 1.000
 
 newmtl optic_l1_singlet_silica
-Kd 0.3000 0.7600 0.9800
+Kd 0.3000 0.7800 0.9800
 Ks 0.35 0.35 0.35
-d 0.450
+d 0.460
 
 newmtl mk1_04_rotary_reticle_stage
-Kd 0.7600 0.5600 0.2500
+Kd 0.2400 0.2900 0.3800
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mk1_04_zro2_rotor
+Kd 0.8200 0.6000 0.2600
 Ks 0.35 0.35 0.35
 d 1.000
 
@@ -39,8 +44,13 @@ Kd 0.2800 0.2600 0.4200
 Ks 0.35 0.35 0.35
 d 1.000
 
-newmtl optic_b3_brewster_flats
-Kd 0.7600 0.5200 0.9800
+newmtl optic_b3a_polarizer_silica
+Kd 0.6800 0.5000 0.9800
+Ks 0.35 0.35 0.35
+d 0.480
+
+newmtl optic_b3b_analyzer_silica
+Kd 0.8200 0.4800 0.9600
 Ks 0.35 0.35 0.35
 d 0.480
 

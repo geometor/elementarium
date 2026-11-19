@@ -49,6 +49,12 @@ Rather than relying on arbitrary metric intervals, all five optical stations fol
 
 Because :math:`z_{k} + z_{k+1} = z_{k+2}` (:math:`20.000 + 32.361 = 52.361\text{ mm}`, :math:`32.361 + 52.361 = 84.721\text{ mm}`, :math:`52.361 + 84.721 = 137.082\text{ mm}`), every station spacing on the chassis is self-verifying with a pair of dividers directly from ``Plate 0``.
 
+.. elementarium-3d:: station_z1
+   :mode: cold_boot
+   :compact:
+   :height: 410px
+   :title: Station Z1 • MK1-03 Slip-Ring & Curved Planoconvex Singlet Sliding to u·φ = 32.361 mm (Press F for Full Screen)
+
 Optical Ray & Dielectric Polarization Budget
 --------------------------------------------
 
@@ -68,6 +74,12 @@ Optical Ray & Dielectric Polarization Budget
 
    Two sequential Brewster plates yield :math:`(0.229975)^2 \approx 5.29\%` pure s-polarized optical throughput in parallel alignment (:math:`\alpha_A = 0^\circ`) and :math:`> 10^4 : 1` extinction when crossed (:math:`\alpha_A = 90^\circ`)—readily visible in normal room darkness with a ``100 lm`` bench LED or direct solar heliostat beam.
 
+   .. elementarium-3d:: station_z3
+      :mode: wave_rotor
+      :compact:
+      :height: 410px
+      :title: Station Z3 • MK1-08 Open-Top Brewster U-Cradle & 90° s-Wave Ejection at 55.564° (Press F for Full Screen)
+
 3. **Spectral Jones Retardance (Tier 2 Waveplates)**:
    For a uniaxial birefringent domain on ``Plate 4`` with slow-axis azimuth :math:`\psi` and optical path difference :math:`\Delta\text{OPD} = \Delta n \cdot d`, transmitted intensity at wavelength :math:`\lambda` under analyzer azimuth :math:`\alpha_A` obeys:
 
@@ -77,6 +89,12 @@ Optical Ray & Dielectric Polarization Budget
 
    - Under unpolarized light or :math:`\Delta\text{OPD} = 0` (clear silica), ``Plate 4`` exhibits zero spatial contrast.
    - At crossed extinction (:math:`\alpha_A = 90^\circ`), clear silica drops to :math:`I = 0` while :math:`I(\lambda) = \sin^2(2\psi)\sin^2(\pi\,\Delta\text{OPD}/\lambda)` selectively illuminates **Channel A** (:math:`\psi = 45^\circ`, ``280 nm``) at :math:`\beta = 0^\circ` and **Channel B** (:math:`\psi = 0^\circ`, ``560 nm``) when the ``ZrO2`` stage rotates ``Plate 4`` to :math:`\beta = 45^\circ`.
+
+   .. elementarium-3d:: station_z2
+      :mode: wave_rotor
+      :compact:
+      :height: 410px
+      :title: Station Z2 • MK1-04 Spinning Bronze/ZrO₂ Vernier Rotor & Birefringent Quartz Waveplate (Press F for Full Screen)
 
 Engineering Bill of Materials (Mark I)
 --------------------------------------

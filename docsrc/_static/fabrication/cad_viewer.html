@@ -3,378 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elementarium Mark I • 3D CAD Assembly &amp; Exploded STL Inspector</title>
-  <script src="mark_i_cad_mesh.js"></script>
+  <title>Elementarium Mark I • 3D Component &amp; Optical Activity Studio</title>
+  <link rel="stylesheet" href="../css/elementarium-3d.css" />
   <style>
-    :root {
-      --bg: #05080f;
-      --panel: #0d1422;
-      --card: #121c2e;
-      --border: #243552;
-      --amber: #f59e0b;
-      --cyan: #38bdf8;
-      --green: #4ade80;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --mono: 'JetBrains Mono', 'Fira Code', monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 12px;
+      margin: 0;
+      padding: 14px 18px;
+      background: #06090f;
+      color: #e2e8f0;
+      font-family: "Fira Sans Condensed", system-ui, sans-serif;
     }
-    .hdr {
+    .standalone-hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-bottom: 2px solid var(--cyan);
-      border-radius: 6px;
-      padding: 10px 14px;
       margin-bottom: 10px;
     }
-    .hdr-title {
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
+    .standalone-hdr h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin: 0;
     }
-    .btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    button, a.dl-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .standalone-hdr a {
+      background: #182234;
+      color: #38e1eb;
+      border: 1px solid #38e1eb;
       border-radius: 4px;
-      padding: 5px 9px;
-      font-family: var(--mono);
-      font-size: 0.74rem;
+      padding: 5px 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
       text-decoration: none;
-      cursor: pointer;
-    }
-    button:hover, a.dl-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .layout {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
-    .viewport {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-    }
-    canvas { display: block; width: 100%; height: auto; cursor: grab; }
-    canvas:active { cursor: grabbing; }
-    .sidebar {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ctrl-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    input[type="range"] { width: 100%; accent-color: var(--amber); }
-    .part-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-    .part-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 6px 8px;
-      font-size: 0.76rem;
-    }
-    .part-item label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-    }
-    .swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      display: inline-block;
     }
   </style>
 </head>
 <body>
-  <div class="hdr">
-    <div class="hdr-title">MARK I • WATERTIGHT 3D CAD ASSEMBLY &amp; STL KIT (UNITS: mm)</div>
-    <div class="btns">
-      <button type="button" data-cam="iso">Isometric</button>
-      <button type="button" data-cam="side">Side Elevation (+X)</button>
-      <button type="button" data-cam="top">Top Plan (+Z)</button>
-      <button type="button" data-cam="front">Entrance Aperture (-Y)</button>
-      <a class="dl-btn" href="mark_i_assembly.obj" download>⬇ Full .OBJ</a>
-    </div>
+  <div class="standalone-hdr">
+    <h1>GEOMETOR Elementarium • Mark I 3D Component &amp; Optical Activity Studio</h1>
+    <a href="mark_i_assembly.obj" download>⬇ Download Full Assembly (.OBJ)</a>
   </div>
-
-  <div class="layout">
-    <div class="viewport">
-      <canvas id="cad-canvas" width="760" height="480"></canvas>
-    </div>
-    <div class="sidebar">
-      <div class="ctrl-row">
-        <span>EXPLODE KINEMATIC KIT</span>
-        <strong id="val-explode" style="color:var(--amber);">0%</strong>
-      </div>
-      <input type="range" id="rng-explode" min="0" max="100" value="0" />
-
-      <div class="ctrl-row">
-        <label><input type="checkbox" id="chk-wire" /> Show Triangle Wireframe</label>
-        <label><input type="checkbox" id="chk-axis" checked /> Laser Datum</label>
-      </div>
-
-      <div class="ctrl-row" style="margin-top:4px; border-top:1px solid var(--border); padding-top:8px;">
-        <span>WATERTIGHT SOLID PARTS (11)</span>
-        <span>STL / VOL</span>
-      </div>
-      <div class="part-list" id="part-list"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      'use strict';
-      const MESH_DATA = window.ELEMENTARIUM_CAD_MESH;
-      if (!MESH_DATA) return;
-
-      const canvas = document.getElementById('cad-canvas');
-      const ctx = canvas.getContext('2d');
-      const visible = {};
-      MESH_DATA.parts.forEach(function (p) { visible[p.part_id] = true; });
-
-      const st = {
-        explode: 0.0,
-        wire: false,
-        axis: true,
-        yaw: 0.98,
-        pitch: 0.44,
-        zoom: 1.0,
-        drag: false,
-        lx: 0,
-        ly: 0
-      };
-
-      // Populate interactive part checklist + direct binary .STL download links
-      const listEl = document.getElementById('part-list');
-      MESH_DATA.parts.forEach(function (p) {
-        const row = document.createElement('div');
-        row.className = 'part-item';
-        const rgb = p.color_rgb.map(function (c) { return Math.round(c * 255); }).join(',');
-        const dlHtml = p.stl_file
-          ? '<a class="dl-btn" href="' + p.stl_file + '" download title="Download binary STL">STL</a>'
-          : '<span style="font-family:monospace;font-size:0.68rem;color:#94a3b8;">' + p.volume_cm3 + ' cm³</span>';
-        row.innerHTML =
-          '<label><input type="checkbox" checked data-part="' + p.part_id + '"/>' +
-          '<span class="swatch" style="background:rgb(' + rgb + ')"></span>' +
-          '<span>' + p.name.replace('MK1-', '').slice(0, 27) + '</span></label>' +
-          dlHtml;
-        listEl.appendChild(row);
-      });
-
-      listEl.querySelectorAll('input[data-part]').forEach(function (chk) {
-        chk.addEventListener('change', function (e) {
-          visible[e.target.getAttribute('data-part')] = e.target.checked;
-          draw();
-        });
-      });
-
-      function project(x, y, z, w, h) {
-        const dx = x;
-        const dy = y - 66.0;
-        const dz = z - (44.0 + 22.0 * st.explode);
-        const ca = Math.cos(st.yaw), sa = Math.sin(st.yaw);
-        const ce = Math.cos(st.pitch), se = Math.sin(st.pitch);
-        const bx = ce * sa, by = -ce * ca, bz = se;
-        const rx = ca, ry = sa;
-        const ux = -se * sa, uy = se * ca, uz = ce;
-        const cx = dx * rx + dy * ry;
-        const cy = dx * ux + dy * uy + dz * uz;
-        const cb = dx * bx + dy * by + dz * bz;
-        const depth = Math.max(40.0, (375.0 + 85.0 * st.explode) - cb);
-        const s = (Math.min(w, h) * 1.66 * st.zoom) / depth;
-        return [w * 0.50 + cx * s, h * 0.54 - cy * s, depth];
-      }
-
-      function draw() {
-        const w = canvas.width, h = canvas.height;
-        ctx.fillStyle = '#070b14';
-        ctx.fillRect(0, 0, w, h);
-
-        const allTris = [];
-        const lx = 0.55, ly = -0.48, lz = 0.68;
-
-        MESH_DATA.parts.forEach(function (part) {
-          if (!visible[part.part_id]) return;
-          const ox = part.explode_offset[0] * st.explode;
-          const oy = part.explode_offset[1] * st.explode;
-          const oz = part.explode_offset[2] * st.explode;
-          const isGlass = part.opacity < 0.95;
-          const effAlpha = isGlass ? (1.0 - Math.sqrt(Math.max(0.05, 1.0 - part.opacity))) : 1.0;
-
-          const pv = part.vertices.map(function (v) {
-            return project(v[0] + ox, v[1] + oy, v[2] + oz, w, h);
-          });
-
-          part.triangles.forEach(function (tri) {
-            const i0 = tri[0], i1 = tri[1], i2 = tri[2];
-            const s0 = pv[i0], s1 = pv[i1], s2 = pv[i2];
-            const area2 = (s1[0] - s0[0]) * (s2[1] - s0[1]) - (s1[1] - s0[1]) * (s2[0] - s0[0]);
-            if (!isGlass && area2 >= 0) return;
-
-            const v0 = part.vertices[i0], v1 = part.vertices[i1], v2 = part.vertices[i2];
-            const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
-            const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
-            let nx = uy * vz - uz * vy;
-            let ny = uz * vx - ux * vz;
-            let nz = ux * vy - uy * vx;
-            const ln = Math.hypot(nx, ny, nz) || 1.0;
-            nx /= ln; ny /= ln; nz /= ln;
-            if (isGlass && area2 >= 0) { nx = -nx; ny = -ny; nz = -nz; }
-
-            const ndotl = Math.max(0.0, nx * lx + ny * ly + nz * lz);
-            const shade = 0.30 + 0.70 * ndotl;
-            const r = Math.min(255, Math.round(part.color_rgb[0] * shade * 255));
-            const g = Math.min(255, Math.round(part.color_rgb[1] * shade * 255));
-            const b = Math.min(255, Math.round(part.color_rgb[2] * shade * 255));
-            const fill = 'rgba(' + r + ',' + g + ',' + b + ',' + effAlpha.toFixed(3) + ')';
-            const stroke = st.wire
-              ? 'rgba(148,163,184,0.55)'
-              : (isGlass ? 'rgba(226,232,240,0.32)' : fill);
-            const depth = (s0[2] + s1[2] + s2[2]) / 3.0;
-            allTris.push({ d: depth, s0: s0, s1: s1, s2: s2, fill: fill, stroke: stroke });
-          });
-        });
-
-        if (st.explode > 0.04) {
-          MESH_DATA.parts.forEach(function (part) {
-            if (!visible[part.part_id] || part.part_id === 'mk1_01_golden_rail') return;
-            const cyM = 0.5 * (part.bounds_mm[0][1] + part.bounds_mm[1][1]);
-            const pa = project(
-              part.explode_offset[0] * st.explode,
-              cyM + part.explode_offset[1] * st.explode,
-              part.bounds_mm[0][2] + part.explode_offset[2] * st.explode,
-              w,
-              h
-            );
-            const pb = project(0, cyM, 24.0, w, h);
-            ctx.save();
-            ctx.strokeStyle = 'rgba(56,189,248,0.5)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(pa[0], pa[1]);
-            ctx.lineTo(pb[0], pb[1]);
-            ctx.stroke();
-            ctx.restore();
-          });
-        }
-
-        allTris.sort(function (a, b) { return b.d - a.d; });
-        allTris.forEach(renderTri);
-
-        if (st.axis && st.explode < 0.05) {
-          const a = project(0, -32, 64, w, h);
-          const b = project(0, 155, 64, w, h);
-          ctx.save();
-          ctx.setLineDash([6, 4]);
-          ctx.strokeStyle = '#f59e0b';
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '11px monospace';
-        ctx.fillText('Z-UP MILLIMETER CAD  |  OPTICAL AXIS Z = 64.0 mm  |  DRAG TO ORBIT / SCROLL TO ZOOM', 12, h - 12);
-      }
-
-      function renderTri(t) {
-        ctx.beginPath();
-        ctx.moveTo(t.s0[0], t.s0[1]);
-        ctx.lineTo(t.s1[0], t.s1[1]);
-        ctx.lineTo(t.s2[0], t.s2[1]);
-        ctx.closePath();
-        ctx.fillStyle = t.fill;
-        ctx.fill();
-        ctx.strokeStyle = t.stroke;
-        ctx.lineWidth = st.wire ? 0.85 : 0.45;
-        ctx.stroke();
-      }
-
-      document.getElementById('rng-explode').addEventListener('input', function (e) {
-        st.explode = parseFloat(e.target.value) / 100.0;
-        document.getElementById('val-explode').textContent = Math.round(st.explode * 100) + '%';
-        draw();
-      });
-      document.getElementById('chk-wire').addEventListener('change', function (e) {
-        st.wire = e.target.checked; draw();
-      });
-      document.getElementById('chk-axis').addEventListener('change', function (e) {
-        st.axis = e.target.checked; draw();
-      });
-
-      document.querySelectorAll('[data-cam]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const c = btn.getAttribute('data-cam');
-          if (c === 'iso') { st.yaw = 0.98; st.pitch = 0.44; st.zoom = 1.0; }
-          else if (c === 'side') { st.yaw = Math.PI / 2; st.pitch = 0.04; st.zoom = 1.06; }
-          else if (c === 'top') { st.yaw = 0.0; st.pitch = 1.50; st.zoom = 0.94; }
-          else if (c === 'front') { st.yaw = 0.0; st.pitch = 0.12; st.zoom = 1.15; }
-          draw();
-        });
-      });
-
-      canvas.addEventListener('pointerdown', function (e) {
-        st.drag = true; st.lx = e.clientX; st.ly = e.clientY;
-        canvas.setPointerCapture(e.pointerId);
-      });
-      canvas.addEventListener('pointermove', function (e) {
-        if (!st.drag) return;
-        st.yaw += (e.clientX - st.lx) * 0.0085;
-        st.pitch = Math.max(-0.4, Math.min(1.53, st.pitch + (e.clientY - st.ly) * 0.0075));
-        st.lx = e.clientX; st.ly = e.clientY;
-        draw();
-      });
-      canvas.addEventListener('pointerup', function () { st.drag = false; });
-      canvas.addEventListener('wheel', function (e) {
-        e.preventDefault();
-        st.zoom = Math.max(0.55, Math.min(2.4, st.zoom * (e.deltaY < 0 ? 1.07 : 0.93)));
-        draw();
-      }, { passive: false });
-
-      draw();
-    })();
-  </script>
+  <section class="elementarium-3d-studio"
+           data-preset="full_bench"
+           data-mode="cold_boot"
+           data-height="calc(100vh - 115px)"
+           data-compact="false"
+           data-explode="0"
+           aria-label="Mark I 3D Component Studio"></section>
+  <script src="mark_i_cad_mesh.js"></script>
+  <script src="../js/elementarium-3d.js"></script>
 </body>
 </html>
