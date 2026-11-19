@@ -96,6 +96,15 @@ Optical Ray & Dielectric Polarization Budget
       :height: 410px
       :title: Station Z2 • MK1-04 Spinning Bronze/ZrO₂ Vernier Rotor & Birefringent Quartz Waveplate (Press F for Full Screen)
 
+4. **Sellmeier Chromatic Dispersion & Fraunhofer Wavelength Metrology**:
+   UV fused silica follows Malitson's 3-term dispersion law (:math:`n_C = 1.45637` at :math:`656.3\text{ nm}`, :math:`n_d = 1.45846` at :math:`587.6\text{ nm}`, :math:`n_F = 1.46313` at :math:`486.1\text{ nm}`, Abbe number :math:`V_d \approx 67.82`). Seating an equilateral :math:`60^\circ` fused-silica prism (*Euclid I.1* apex constructed directly from ``Plate 0``) on the ``Z2`` stage disperses broadband solar light around minimum deviation :math:`\delta_{\min}(\lambda) = 2\arcsin(n(\lambda)/2) - 60^\circ \approx 33.61^\circ`, projecting dark Fraunhofer solar absorption lines (:math:`C, D, E, F, G`) onto ``S4`` as an invariant nanometer calibration ruler:
+
+   .. elementarium-3d:: prism_60
+      :mode: prismatic_spectrum
+      :compact:
+      :height: 430px
+      :title: Euclid I.1 • 60° Fused-Silica Dispersion Prism & Fraunhofer Solar Spectrum (Press F for Full Screen)
+
 Engineering Bill of Materials (Mark I)
 --------------------------------------
 

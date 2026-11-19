@@ -13,10 +13,12 @@ VALID_PRESETS: tuple[str, ...] = (
     "station_z2",
     "station_z3",
     "station_z4",
+    "prism_60",
 )
 
 VALID_MODES: tuple[str, ...] = (
     "cold_boot",
+    "prismatic_spectrum",
     "wave_rotor",
     "kinematic_assembly",
     "manual",
@@ -30,6 +32,7 @@ PRESET_LABELS: dict[str, str] = {
     "station_z2": "Station Z2 • MK1-04 Bronze/ZrO₂ Rotary Reticle Stage",
     "station_z3": "Station Z3 • MK1-08 Open-Top Crossed Brewster Analyzer",
     "station_z4": "Station Z4 • MK1-10 Ground-Silica Projection Screen",
+    "prism_60": "Euclid I.1 • 60° Fused-Silica Dispersion Prism & Fraunhofer Spectrum",
 }
 
 

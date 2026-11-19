@@ -7,10 +7,10 @@
 
 The **Elementarium Mark I** mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from :class:`~geometor.elementarium.bench.MarkIBenchSpec` as watertight millimeter triangle meshes (:mod:`geometor.elementarium.cad`) rendered interactively via the ``.. elementarium-3d::`` directive (:mod:`geometor.elementarium.sphinx_ext`).
 
-Interactive 3D Component & Optical Activity Studio
---------------------------------------------------
+Interactive 3D Component & Prismatic Optical Studio
+---------------------------------------------------
 
-Select any component preset (**Full Bench**, **MK1-01 Rail**, **Z0 Keystone**, **Z1 Collimator**, **Z2 Rotary Stage**, **Z3 Brewster**, or **Z4 Screen**; keys ``1``–``7``), switch activity choreography (**Cold-Boot Cycle**, **Wave & ZrO₂ Rotor**, or **Kinematic V-Rail Assembly**), or press ``F`` to pop out into full-screen **Theater Mode**:
+Select any component preset (**Full Bench**, **MK1-01 Rail**, **Z0 Keystone**, **Z1 Collimator**, **Z2 Rotary Stage**, **Z3 Brewster**, **Z4 Screen**, or **60° Prism**; keys ``1``–``8``), press ``P`` to toggle **Euclid I.1 60° Prismatic Dispersion** (WebGL2 multipass Sellmeier chromatic refraction + additive volumetric rainbow fan + Fraunhofer solar lines), or press ``F`` to pop out into full-screen **Theater Mode**:
 
 .. elementarium-3d:: full_bench
    :mode: cold_boot

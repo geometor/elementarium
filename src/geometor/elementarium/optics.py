@@ -154,8 +154,58 @@ def paraxial_blur_mm(
     return diffraction_floor + drift * 0.045 * defocus_ratio * 2.4
 
 
+def fused_silica_sellmeier_n(wavelength_nm: float) -> float:
+    """Evaluate refractive index n(lambda) of UV fused silica at 20 C (Malitson 1965).
+
+    Uses the standard 3-term Sellmeier dispersion formula over [210 nm, 3710 nm]:
+    ``n^2 - 1 = sum_i B_i * lambda_um^2 / (lambda_um^2 - C_i^2)``.
+
+    Args:
+        wavelength_nm: Vacuum wavelength in nanometers (e.g., 587.56 for Helium d-line).
+
+    Returns:
+        Refractive index ``n(wavelength_nm)``.
+    """
+    lam_um = max(0.21, min(3.70, wavelength_nm * 1e-3))
+    lam2 = lam_um * lam_um
+    n_sq_minus_1 = (
+        (0.6961663 * lam2) / (lam2 - 0.0684043**2)
+        + (0.4079426 * lam2) / (lam2 - 0.1162414**2)
+        + (0.8974794 * lam2) / (lam2 - 9.896161**2)
+    )
+    return math.sqrt(1.0 + n_sq_minus_1)
+
+
+def fused_silica_abbe_vd() -> float:
+    """Compute Fraunhofer Abbe dispersion number V_d = (n_d - 1) / (n_F - n_C) for SiO2."""
+    n_d = fused_silica_sellmeier_n(587.5618)
+    n_f = fused_silica_sellmeier_n(486.1327)
+    n_c = fused_silica_sellmeier_n(656.2725)
+    return (n_d - 1.0) / (n_f - n_c)
+
+
+def equilateral_prism_deviation_deg(wavelength_nm: float, apex_deg: float = 60.0) -> float:
+    """Compute minimum deviation angle (degrees) through a fused-silica equilateral prism.
+
+    An equilateral prism (apex 60 deg constructed directly from Plate 0 Euclid I.1)
+    disperses broadband solar light into a wavelength-calibrated Fraunhofer spectrum
+    without external rulers or electronic spectrometers.
+
+    Args:
+        wavelength_nm: Vacuum wavelength in nanometers.
+        apex_deg: Prism apex angle A in degrees (default 60.0).
+
+    Returns:
+        Minimum deviation angle ``delta_min`` in degrees.
+    """
+    n_lam = fused_silica_sellmeier_n(wavelength_nm)
+    half_a = math.radians(0.5 * apex_deg)
+    arg = max(-1.0, min(1.0, n_lam * math.sin(half_a)))
+    return math.degrees(2.0 * math.asin(arg)) - apex_deg
+
+
 class OpticsMixin:
-    """Mixin for Elementarium class providing Fresnel, Jones, and paraxial optics."""
+    """Mixin for Elementarium class providing Fresnel, Jones, Sellmeier, and paraxial optics."""
 
     def brewster_metrics(self) -> dict[str, object]:
         """Return exact rational and numeric fused-silica Brewster polarization metrics."""
@@ -169,4 +219,18 @@ class OpticsMixin:
             "r_s_single_pct": round(float(r_s_single) * 100.0, 4),
             "r_s_plate_exact": str(r_s_plate),
             "r_s_plate_pct": round(float(r_s_plate) * 100.0, 4),
+        }
+
+    def dispersion_metrics(self) -> dict[str, float]:
+        """Return Fraunhofer refractive indices, Abbe V_d, and 60-deg prism angular spread."""
+        dev_violet = equilateral_prism_deviation_deg(404.656)
+        dev_red = equilateral_prism_deviation_deg(656.273)
+        return {
+            "n_C_656nm": round(fused_silica_sellmeier_n(656.2725), 5),
+            "n_d_588nm": round(fused_silica_sellmeier_n(587.5618), 5),
+            "n_F_486nm": round(fused_silica_sellmeier_n(486.1327), 5),
+            "n_g_436nm": round(fused_silica_sellmeier_n(435.8343), 5),
+            "abbe_vd": round(fused_silica_abbe_vd(), 2),
+            "prism60_dev_d_deg": round(equilateral_prism_deviation_deg(587.5618), 3),
+            "prism60_angular_spread_deg": round(dev_violet - dev_red, 4),
         }

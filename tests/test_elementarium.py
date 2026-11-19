@@ -21,11 +21,14 @@ from geometor.elementarium import (
     brewster_spread,
     build_mark_i_cad_assembly,
     build_plate_model,
+    equilateral_prism_deviation_deg,
     export_all_plates,
     export_bench_blueprint_svg,
     export_cad_package,
     export_prototype_data_js,
     fresnel_reflectance,
+    fused_silica_abbe_vd,
+    fused_silica_sellmeier_n,
     paraxial_blur_mm,
     render_cad_studio_png,
     render_viewer_html,
@@ -44,6 +47,27 @@ def test_brewster_spread_and_reflectance_are_exact_rationals() -> None:
     assert s_b == sp.Rational(8508889, 12508889)
     assert 0.129 < float(r_s) < 0.131
     assert 0.229 < float(r_plate) < 0.231
+
+
+def test_sellmeier_dispersion_and_equilateral_prism() -> None:
+    """Verify Malitson SiO2 normal dispersion, Abbe V_d ~ 67.8, and 60-deg prism deviation."""
+    n_c = fused_silica_sellmeier_n(656.2725)
+    n_d = fused_silica_sellmeier_n(587.5618)
+    n_f = fused_silica_sellmeier_n(486.1327)
+    n_g = fused_silica_sellmeier_n(435.8343)
+    assert 1.456 < n_c < n_d < n_f < n_g < 1.468
+    assert abs(n_d - float(FUSED_SILICA_ND)) < 1e-4
+
+    abbe = fused_silica_abbe_vd()
+    assert 67.7 < abbe < 67.9
+
+    dev_red = equilateral_prism_deviation_deg(656.2725)
+    dev_violet = equilateral_prism_deviation_deg(404.656)
+    assert 33.3 < dev_red < 33.6
+    assert dev_violet > dev_red + 1.0
+
+    disp = Elementarium().dispersion_metrics()
+    assert disp["abbe_vd"] == round(abbe, 2)
 
 
 def test_fresnel_and_jones_polarization_physics() -> None:
@@ -172,16 +196,16 @@ def test_watertight_3d_cad_stl_kit_and_studio_render(tmp_path: Path) -> None:
 
 def test_sphinx_3d_viewer_directive_markup() -> None:
     """Verify .. elementarium-3d:: HTML mount output and option validation."""
-    assert len(VALID_PRESETS) == 7
+    assert len(VALID_PRESETS) == 8
     full_html = render_viewer_html("full_bench", mode="cold_boot", height="650px")
     assert 'class="elementarium-3d-studio"' in full_html
     assert 'data-preset="full_bench"' in full_html
     assert 'data-mode="cold_boot"' in full_html
 
-    compact_html = render_viewer_html("station_z2", mode="wave_rotor", compact=True, explode=35)
-    assert "is-compact" in compact_html
-    assert 'data-preset="station_z2"' in compact_html
-    assert 'data-explode="35"' in compact_html
+    prism_html = render_viewer_html("prism_60", mode="prismatic_spectrum", compact=True, explode=0)
+    assert "is-compact" in prism_html
+    assert 'data-preset="prism_60"' in prism_html
+    assert 'data-mode="prismatic_spectrum"' in prism_html
 
     with pytest.raises(ValueError, match="Unknown elementarium-3d preset"):
         render_viewer_html("invalid_station")
