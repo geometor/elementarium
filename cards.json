@@ -1,0 +1,205 @@
+{
+  "schema": "photon.card.v1",
+  "site": {
+    "org": "geometor",
+    "org_name": "GEOMETOR",
+    "repo": "elementarium",
+    "repo_name": "elementarium",
+    "title": "Elementarium",
+    "base_url": "https://geometor.github.io/elementarium",
+    "github_url": "https://github.com/geometor/elementarium",
+    "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg"
+  },
+  "cards": {
+    "architecture/index": {
+      "id": "architecture/index",
+      "docname": "architecture/index",
+      "type": "article",
+      "title": "Optical Architecture",
+      "url": "https://geometor.github.io/elementarium/architecture/",
+      "description": "To guarantee readability across 10^5 years without surviving electronics or linguistic continuity, the Elementarium stratifies information across four passive optical regimes in fused silica (\\text{SiO}_2).",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Optical Architecture"
+    },
+    "changelog": {
+      "id": "changelog",
+      "docname": "changelog",
+      "type": "article",
+      "title": "changelog",
+      "url": "https://geometor.github.io/elementarium/changelog.html",
+      "description": "geometor.elementarium",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "changelog"
+    },
+    "glossary": {
+      "id": "glossary",
+      "docname": "glossary",
+      "type": "article",
+      "title": "Glossary",
+      "url": "https://geometor.github.io/elementarium/glossary.html",
+      "description": "Exact Rational Trigonometry spread s_B = \\sin^2\\theta_B = \\frac{n^2}{1 + n^2} at which p-polarized light transmits without reflection across a dielectric interface, yielding 100% s-polarized reflected light.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Glossary"
+    },
+    "index": {
+      "id": "index",
+      "docname": "index",
+      "type": "project",
+      "title": "Elementarium",
+      "url": "https://geometor.github.io/elementarium/",
+      "description": "Passive optical archive and zero-context geometric bootstrap architecture for 100,000-year knowledge preservation.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Elementarium Medallion"
+    },
+    "log/26.318-mark-i-optical-baseline": {
+      "id": "log/26.318-mark-i-optical-baseline",
+      "docname": "log/26.318-mark-i-optical-baseline",
+      "type": "log",
+      "title": "Inaugural Optical Specification & Mark I Desktop Bench Baseline",
+      "url": "https://geometor.github.io/elementarium/log/26.318-mark-i-optical-baseline.html",
+      "description": "Initialized geometor.elementarium (v0.1.0) to establish the physical, optical, and constructive-geometric architecture for a 10^5-year passive fused-silica archive, anchored immediately on building the Mark I Desktop Optical Prototype.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Inaugural Optical Specification & Mark I Desktop Bench Baseline",
+      "facets": {
+        "date": "2026-11-14",
+        "tags": [
+          "elementarium",
+          "optics",
+          "fused-silica",
+          "brewster",
+          "mark-i",
+          "geometor-model"
+        ]
+      }
+    },
+    "log/index": {
+      "id": "log/index",
+      "docname": "log/index",
+      "type": "article",
+      "title": "Log",
+      "url": "https://geometor.github.io/elementarium/log/",
+      "description": "Chronological research, optical modeling, and benchtop prototyping log for geometor.elementarium.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Log"
+    },
+    "modules/api/geometor/elementarium/__main__/index": {
+      "id": "modules/api/geometor/elementarium/__main__/index",
+      "docname": "modules/api/geometor/elementarium/__main__/index",
+      "type": "article",
+      "title": "geometor.elementarium.__main__",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/__main__/",
+      "description": "Command-line entry point for python -m geometor.elementarium.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.__main__"
+    },
+    "modules/api/geometor/elementarium/bench/index": {
+      "id": "modules/api/geometor/elementarium/bench/index",
+      "docname": "modules/api/geometor/elementarium/bench/index",
+      "type": "article",
+      "title": "geometor.elementarium.bench",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/bench/",
+      "description": "Mark I Desktop Optical Prototype geometry and exact Plate 0 construction.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.bench"
+    },
+    "modules/api/geometor/elementarium/cli/index": {
+      "id": "modules/api/geometor/elementarium/cli/index",
+      "docname": "modules/api/geometor/elementarium/cli/index",
+      "type": "article",
+      "title": "geometor.elementarium.cli",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/cli/",
+      "description": "Command-line interface for GEOMETOR Elementarium.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.cli"
+    },
+    "modules/api/geometor/elementarium/elementarium/index": {
+      "id": "modules/api/geometor/elementarium/elementarium/index",
+      "docname": "modules/api/geometor/elementarium/elementarium/index",
+      "type": "article",
+      "title": "geometor.elementarium.elementarium",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/elementarium/",
+      "description": "Main Elementarium coordinator composing optical tier, bench, and plate mixins.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.elementarium"
+    },
+    "modules/api/geometor/elementarium/plates/index": {
+      "id": "modules/api/geometor/elementarium/plates/index",
+      "docname": "modules/api/geometor/elementarium/plates/index",
+      "type": "article",
+      "title": "geometor.elementarium.plates",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/plates/",
+      "description": "Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.plates"
+    },
+    "modules/api/geometor/elementarium/tiers/index": {
+      "id": "modules/api/geometor/elementarium/tiers/index",
+      "docname": "modules/api/geometor/elementarium/tiers/index",
+      "type": "article",
+      "title": "geometor.elementarium.tiers",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/tiers/",
+      "description": "Optical tier specifications and fused-silica physical constants.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.tiers"
+    },
+    "modules/index": {
+      "id": "modules/index",
+      "docname": "modules/index",
+      "type": "article",
+      "title": "Modules",
+      "url": "https://geometor.github.io/elementarium/modules/",
+      "description": "geometor.elementarium follows the GEOMETOR Mixin Architecture, separating optical tier physics, Mark I bench geometry, and Primer reticle export into composable modules:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Modules"
+    },
+    "primer/index": {
+      "id": "primer/index",
+      "docname": "primer/index",
+      "type": "article",
+      "title": "Zero-Context Primer",
+      "url": "https://geometor.github.io/elementarium/primer/",
+      "description": "The Mark I Primer opens without characters, numerals, or cultural iconography. Every symbol and operational instruction is earned constructively from incidence and equidistance.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image": "https://geometor.github.io/elementarium/_static/plates/plate_0_keystone.svg",
+      "image_alt": "Plate 0 Vesica Keystone 50mm x 50mm Reticle"
+    },
+    "prototype/index": {
+      "id": "prototype/index",
+      "docname": "prototype/index",
+      "type": "article",
+      "title": "Mark I Desktop Prototype",
+      "url": "https://geometor.github.io/elementarium/prototype/",
+      "description": "The immediate engineering objective of geometor.elementarium is the Mark I Desktop Optical Prototype: a benchtop, completely unpowered passive optical instrument built around 50 mm × 50 mm fused-silica plates on a golden-proportioned…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Mark I Desktop Prototype"
+    },
+    "recovery/index": {
+      "id": "recovery/index",
+      "docname": "recovery/index",
+      "type": "article",
+      "title": "Cold-Boot Recovery Model",
+      "url": "https://geometor.github.io/elementarium/recovery/",
+      "description": "Every design decision in the Elementarium is evaluated against an explicit adversarial verification model: Cold-Boot Recovery at T + 10^5\\text{ yr} under complete erasure of linguistic, digital, and institutional continuity.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Cold-Boot Recovery Model"
+    }
+  },
+  "labels": {}
+}
