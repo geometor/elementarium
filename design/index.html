@@ -1,0 +1,382 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Engineering Design &amp; BOM — Elementarium • GEOMETOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://geometor.github.io/elementarium/design/" />
+  <meta name="description" content="This specification defines the mechanical datum, optical ray budget, dielectric polarization physics, and Bill of Materials for fabricating the Elementarium Mark I benchtop prototype." />
+  <meta property="og:site_name" content="GEOMETOR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Engineering Design &amp; BOM — Elementarium • GEOMETOR" />
+  <meta property="og:description" content="This specification defines the mechanical datum, optical ray budget, dielectric polarization physics, and Bill of Materials for fabricating the Elementarium Mark I benchtop prototype." />
+  <meta property="og:url" content="https://geometor.github.io/elementarium/design/" />
+  <meta property="og:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Elementarium — GEOMETOR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Design &amp; BOM — Elementarium • GEOMETOR" />
+  <meta name="twitter:description" content="This specification defines the mechanical datum, optical ray budget, dielectric polarization physics, and Bill of Materials for fabricating the Elementarium Mark I benchtop prototype." />
+  <meta name="twitter:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Elementarium — GEOMETOR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/styles.css?v=74ac3328" />
+  <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/elementarium-3d.css?v=8232d529" />
+  <link rel="stylesheet" href="../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../index.html" title="Home">
+        <img src="../_static/logo.png" class="logo" alt="GEOMETOR elementarium"/>
+        <div class="org-repo">
+          <span class="org">GEOMETOR</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">elementarium</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../architecture/index.html"  >Optical Architecture</a>
+        </li>
+        <li>
+          <a href="#" class="is-active" aria-selected="true" aria-current="page">Engineering Design & BOM</a>
+        </li>
+        <li>
+          <a href="../glossary.html"  >Glossary</a>
+        </li>
+        <li>
+          <a href="../prototype/index.html"  >Mark I Virtual Prototype</a>
+        </li>
+        <li>
+          <a href="../fabrication/index.html"  >3D CAD & Fabrication</a>
+        </li>
+        <li>
+          <a href="../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../primer/index.html"  >Zero-Context Primer</a>
+        </li>
+        <li>
+          <a href="../recovery/index.html"  >Cold-Boot Recovery Model</a>
+        </li>
+        <li>
+          <a href="../modules/index.html"  >Modules</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <span class="book-crumb-current is-section-root" aria-current="page">Engineering Design & BOM</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../architecture/index.html" title="Optical Architecture">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../prototype/index.html" title="Mark I Virtual Prototype"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="engineering-design-bom">
+        <h1>Engineering Design &amp; BOM<a class="headerlink" href="#engineering-design-bom" title="Link to this heading">¶</a></h1>
+        <p>This specification defines the mechanical datum, optical ray budget, dielectric polarization physics, and Bill of Materials for fabricating the <strong>Elementarium Mark I</strong> benchtop prototype.</p>
+        <section class="level-2" id="mechanical-layout-golden-kinematic-datum">
+        <h2>Mechanical Layout &amp; Golden Kinematic Datum<a class="headerlink" href="#mechanical-layout-golden-kinematic-datum" title="Link to this heading">¶</a></h2>
+        <img alt="Elementarium Mark I Side Elevation and Brewster Orthogonality Blueprint" class="align-center" src="../_images/mark_i_blueprint.svg" />
+        <p>The Mark I chassis consists of a monolithic <code class="docutils literal notranslate"><span class="pre">180.0</span> <span class="pre">×</span> <span class="pre">80.0</span> <span class="pre">×</span> <span class="pre">24.0</span> <span class="pre">mm</span></code> baseplate (fine-grain black basalt or hard-anodized 6061-T6 aluminum) machined with a central <span class="math notranslate nohighlight">\(90^\circ\)</span> kinematic V-groove along the optical <span class="math notranslate nohighlight">\(Z\)</span>-axis.</p>
+        <p>Rather than relying on arbitrary metric intervals, all five optical stations follow the exact golden geometric progression seeded by the <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code> Vesica aperture chord <span class="math notranslate nohighlight">\(u = |AB| = 20.000\text{ mm}\)</span>:</p>
+        <table class="docutils align-default">
+        <colgroup>
+        <col style="width: 12.0%" />
+        <col style="width: 24.0%" />
+        <col style="width: 28.0%" />
+        <col style="width: 36.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Station</p></th>
+        <th class="head"><p>Exact Algebraic <span class="math notranslate nohighlight">\(z_k\)</span></p></th>
+        <th class="head"><p>Metric Position (<code class="docutils literal notranslate"><span class="pre">±0.02</span> <span class="pre">mm</span></code>)</p></th>
+        <th class="head"><p>Mounted Optical Assembly</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Z0</span></code></p></td>
+        <td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code> (<em>Vesica Keystone</em>) entrance aperture mask.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Z1</span></code></p></td>
+        <td><p><span class="math notranslate nohighlight">\(u\phi = 10 + 10\sqrt{5}\)</span></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">32.361</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">L1</span></code> Uncoated UV fused-silica planoconvex singlet (<span class="math notranslate nohighlight">\(f = 32.36\text{ mm}\)</span>).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Z2</span></code></p></td>
+        <td><p><span class="math notranslate nohighlight">\(u\phi^2 = 30 + 10\sqrt{5}\)</span></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">52.361</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">R2</span></code> Zirconia (<span class="math notranslate nohighlight">\(\text{ZrO}_2\)</span>) dry rotary seat holding <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">mm</span></code> reticles.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Z3</span></code></p></td>
+        <td><p><span class="math notranslate nohighlight">\(u\phi^3 = 40 + 20\sqrt{5}\)</span></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">84.721</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">B3</span></code> Dual fused-silica Brewster reflector/analyzer cradle (<span class="math notranslate nohighlight">\(55.564^\circ\)</span>).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Z4</span></code></p></td>
+        <td><p><span class="math notranslate nohighlight">\(u\phi^4 = 60 + 30\sqrt{5}\)</span></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">137.082</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">S4</span></code> Diamond-lapped <code class="docutils literal notranslate"><span class="pre">75</span> <span class="pre">×</span> <span class="pre">75</span> <span class="pre">mm</span></code> translucent fused-silica diffuser screen.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Because <span class="math notranslate nohighlight">\(z_{k} + z_{k+1} = z_{k+2}\)</span> (<span class="math notranslate nohighlight">\(20.000 + 32.361 = 52.361\text{ mm}\)</span>, <span class="math notranslate nohighlight">\(32.361 + 52.361 = 84.721\text{ mm}\)</span>, <span class="math notranslate nohighlight">\(52.361 + 84.721 = 137.082\text{ mm}\)</span>), every station spacing on the chassis is self-verifying with a pair of dividers directly from <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code>.</p>
+        <section class="elementarium-3d-studio is-compact" data-preset="station_z1" data-mode="cold_boot" data-height="410px" data-compact="true" data-explode="0" data-title="Station Z1 • MK1-03 Slip-Ring &amp; Curved Planoconvex Singlet Sliding to u·φ = 32.361 mm (Press F for Full Screen)" aria-label="Station Z1 • MK1-03 Slip-Ring &amp; Curved Planoconvex Singlet Sliding to u·φ = 32.361 mm (Press F for Full Screen)"><div class="elem3d-noscript">Interactive 3D Component Viewer: Station Z1 • MK1-03 Slip-Ring &amp; Curved Planoconvex Singlet Sliding to u·φ = 32.361 mm (Press F for Full Screen) (requires WebGL / JavaScript).</div></section></section>
+        <section class="level-2" id="optical-ray-dielectric-polarization-budget">
+        <h2>Optical Ray &amp; Dielectric Polarization Budget<a class="headerlink" href="#optical-ray-dielectric-polarization-budget" title="Link to this heading">¶</a></h2>
+        <ol class="arabic">
+        <li><p><strong>Paraxial Collimation &amp; Defocus Envelope</strong>:
+        With <code class="docutils literal notranslate"><span class="pre">L1</span></code> removed (<code class="docutils literal notranslate"><span class="pre">T0</span></code> mode), broadband illumination from a <code class="docutils literal notranslate"><span class="pre">1.2</span> <span class="pre">mm</span></code> entrance pinhole diverges across the <code class="docutils literal notranslate"><span class="pre">84.721</span> <span class="pre">mm</span></code> reticle-to-screen drift, yielding a geometric circle of confusion <span class="math notranslate nohighlight">\(\text{CoC} \approx 2.8\text{ mm}\)</span>—sufficient to project macro-apertures on <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code> while washing out <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">um</span></code> <code class="docutils literal notranslate"><span class="pre">T1</span></code> reticle features. Seating <code class="docutils literal notranslate"><span class="pre">L1</span></code> into the <code class="docutils literal notranslate"><span class="pre">Z1</span></code> (<span class="math notranslate nohighlight">\(u\phi = 32.361\text{ mm}\)</span>) detent collapses the beam divergence below <code class="docutils literal notranslate"><span class="pre">0.04</span> <span class="pre">mm</span></code> CoC, snapping <code class="docutils literal notranslate"><span class="pre">P1</span></code>–<code class="docutils literal notranslate"><span class="pre">P5</span></code> into sharp focus.</p></li>
+        <li><p><strong>All-Glass Brewster Polarizer Throughput</strong>:
+        At exact Brewster incidence (<span class="math notranslate nohighlight">\(\tan\theta_B = n_D = \frac{2917}{2000}\)</span>, spread <span class="math notranslate nohighlight">\(s_B = \frac{8\,508\,889}{12\,508\,889}\)</span>, <span class="math notranslate nohighlight">\(\theta_B \approx 55.564^\circ\)</span>), p-polarized reflection vanishes identically (<span class="math notranslate nohighlight">\(R_p = 0\)</span>) at <strong>both</strong> the front air-to-silica interface and the rear silica-to-air interface (since <span class="math notranslate nohighlight">\(\theta_t = 90^\circ - \theta_B\)</span> satisfies <span class="math notranslate nohighlight">\(\tan\theta_t = 1/n_D\)</span>). Single-surface and two-surface incoherent s-reflectances are strictly rational:</p>
+        <div class="math notranslate nohighlight">
+        \[R_s(\theta_B) = \left(\frac{n_D^2 - 1}{n_D^2 + 1}\right)^2 = \frac{20\,330\,080\,014\,321}{156\,472\,304\,014\,321} \approx 12.9928\%\]</div>
+        <div class="math notranslate nohighlight">
+        \[R_{s,\text{plate}}(\theta_B) = \frac{2 R_s}{1 + R_s} = \frac{20\,330\,080\,014\,321}{88\,401\,192\,014\,321} \approx 22.9975\%\]</div>
+        <p>Two sequential Brewster plates yield <span class="math notranslate nohighlight">\((0.229975)^2 \approx 5.29\%\)</span> pure s-polarized optical throughput in parallel alignment (<span class="math notranslate nohighlight">\(\alpha_A = 0^\circ\)</span>) and <span class="math notranslate nohighlight">\(&gt; 10^4 : 1\)</span> extinction when crossed (<span class="math notranslate nohighlight">\(\alpha_A = 90^\circ\)</span>)—readily visible in normal room darkness with a <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">lm</span></code> bench LED or direct solar heliostat beam.</p>
+        <section class="elementarium-3d-studio is-compact" data-preset="station_z3" data-mode="wave_rotor" data-height="410px" data-compact="true" data-explode="0" data-title="Station Z3 • MK1-08 Open-Top Brewster U-Cradle &amp; 90° s-Wave Ejection at 55.564° (Press F for Full Screen)" aria-label="Station Z3 • MK1-08 Open-Top Brewster U-Cradle &amp; 90° s-Wave Ejection at 55.564° (Press F for Full Screen)"><div class="elem3d-noscript">Interactive 3D Component Viewer: Station Z3 • MK1-08 Open-Top Brewster U-Cradle &amp; 90° s-Wave Ejection at 55.564° (Press F for Full Screen) (requires WebGL / JavaScript).</div></section></li>
+        <li><p><strong>Spectral Jones Retardance (Tier 2 Waveplates)</strong>:
+        For a uniaxial birefringent domain on <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">4</span></code> with slow-axis azimuth <span class="math notranslate nohighlight">\(\psi\)</span> and optical path difference <span class="math notranslate nohighlight">\(\Delta\text{OPD} = \Delta n \cdot d\)</span>, transmitted intensity at wavelength <span class="math notranslate nohighlight">\(\lambda\)</span> under analyzer azimuth <span class="math notranslate nohighlight">\(\alpha_A\)</span> obeys:</p>
+        <div class="math notranslate nohighlight">
+        \[I(\lambda; \psi, \Delta\text{OPD}, \alpha_A) = \cos^2\alpha_A - \sin(2\psi)\sin\big(2(\psi - \alpha_A)\big)\sin^2\!\left(\frac{\pi\,\Delta\text{OPD}}{\lambda}\right)\]</div>
+        <ul class="simple">
+        <li><p>Under unpolarized light or <span class="math notranslate nohighlight">\(\Delta\text{OPD} = 0\)</span> (clear silica), <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">4</span></code> exhibits zero spatial contrast.</p></li>
+        <li><p>At crossed extinction (<span class="math notranslate nohighlight">\(\alpha_A = 90^\circ\)</span>), clear silica drops to <span class="math notranslate nohighlight">\(I = 0\)</span> while <span class="math notranslate nohighlight">\(I(\lambda) = \sin^2(2\psi)\sin^2(\pi\,\Delta\text{OPD}/\lambda)\)</span> selectively illuminates <strong>Channel A</strong> (<span class="math notranslate nohighlight">\(\psi = 45^\circ\)</span>, <code class="docutils literal notranslate"><span class="pre">280</span> <span class="pre">nm</span></code>) at <span class="math notranslate nohighlight">\(\beta = 0^\circ\)</span> and <strong>Channel B</strong> (<span class="math notranslate nohighlight">\(\psi = 0^\circ\)</span>, <code class="docutils literal notranslate"><span class="pre">560</span> <span class="pre">nm</span></code>) when the <code class="docutils literal notranslate"><span class="pre">ZrO2</span></code> stage rotates <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">4</span></code> to <span class="math notranslate nohighlight">\(\beta = 45^\circ\)</span>.</p></li>
+        </ul>
+        <section class="elementarium-3d-studio is-compact" data-preset="station_z2" data-mode="wave_rotor" data-height="410px" data-compact="true" data-explode="0" data-title="Station Z2 • MK1-04 Spinning Bronze/ZrO₂ Vernier Rotor &amp; Birefringent Quartz Waveplate (Press F for Full Screen)" aria-label="Station Z2 • MK1-04 Spinning Bronze/ZrO₂ Vernier Rotor &amp; Birefringent Quartz Waveplate (Press F for Full Screen)"><div class="elem3d-noscript">Interactive 3D Component Viewer: Station Z2 • MK1-04 Spinning Bronze/ZrO₂ Vernier Rotor &amp; Birefringent Quartz Waveplate (Press F for Full Screen) (requires WebGL / JavaScript).</div></section></li>
+        <li><p><strong>Sellmeier Chromatic Dispersion &amp; Fraunhofer Wavelength Metrology</strong>:
+        UV fused silica follows Malitson’s 3-term dispersion law (<span class="math notranslate nohighlight">\(n_C = 1.45637\)</span> at <span class="math notranslate nohighlight">\(656.3\text{ nm}\)</span>, <span class="math notranslate nohighlight">\(n_d = 1.45846\)</span> at <span class="math notranslate nohighlight">\(587.6\text{ nm}\)</span>, <span class="math notranslate nohighlight">\(n_F = 1.46313\)</span> at <span class="math notranslate nohighlight">\(486.1\text{ nm}\)</span>, Abbe number <span class="math notranslate nohighlight">\(V_d \approx 67.82\)</span>). Seating an equilateral <span class="math notranslate nohighlight">\(60^\circ\)</span> fused-silica prism (<em>Euclid I.1</em> apex constructed directly from <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code>) on the <code class="docutils literal notranslate"><span class="pre">Z2</span></code> stage disperses broadband solar light around minimum deviation <span class="math notranslate nohighlight">\(\delta_{\min}(\lambda) = 2\arcsin(n(\lambda)/2) - 60^\circ \approx 33.61^\circ\)</span>, projecting dark Fraunhofer solar absorption lines (<span class="math notranslate nohighlight">\(C, D, E, F, G\)</span>) onto <code class="docutils literal notranslate"><span class="pre">S4</span></code> as an invariant nanometer calibration ruler:</p>
+        <section class="elementarium-3d-studio is-compact" data-preset="prism_60" data-mode="prismatic_spectrum" data-height="430px" data-compact="true" data-explode="0" data-title="Euclid I.1 • 60° Fused-Silica Dispersion Prism &amp; Fraunhofer Solar Spectrum (Press F for Full Screen)" aria-label="Euclid I.1 • 60° Fused-Silica Dispersion Prism &amp; Fraunhofer Solar Spectrum (Press F for Full Screen)"><div class="elem3d-noscript">Interactive 3D Component Viewer: Euclid I.1 • 60° Fused-Silica Dispersion Prism &amp; Fraunhofer Solar Spectrum (Press F for Full Screen) (requires WebGL / JavaScript).</div></section></li>
+        </ol>
+        </section>
+        <section class="level-2" id="engineering-bill-of-materials-mark-i">
+        <h2>Engineering Bill of Materials (Mark I)<a class="headerlink" href="#engineering-bill-of-materials-mark-i" title="Link to this heading">¶</a></h2>
+        <table class="docutils align-default">
+        <colgroup>
+        <col style="width: 10.0%" />
+        <col style="width: 16.0%" />
+        <col style="width: 24.0%" />
+        <col style="width: 6.0%" />
+        <col style="width: 44.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Part ID</p></th>
+        <th class="head"><p>Station</p></th>
+        <th class="head"><p>Component</p></th>
+        <th class="head"><p>Qty</p></th>
+        <th class="head"><p>Material, Dimensions &amp; Optical Tolerance</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-01</span></code></p></td>
+        <td><p>Base</p></td>
+        <td><p>Golden Kinematic Optical Rail</p></td>
+        <td><p>1</p></td>
+        <td><p>Black basalt or hard-anodized 6061-T6 Al, <code class="docutils literal notranslate"><span class="pre">180</span> <span class="pre">×</span> <span class="pre">80</span> <span class="pre">×</span> <span class="pre">24</span> <span class="pre">mm</span></code>, <span class="math notranslate nohighlight">\(90^\circ\)</span> V-groove, <code class="docutils literal notranslate"><span class="pre">±0.02</span> <span class="pre">mm</span></code> detents.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-02</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z0</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code> Vesica Keystone</p></td>
+        <td><p>1</p></td>
+        <td><p>UV fused silica (JGS1 / Corning 7980) + etched brass/Cr mask, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">×</span> <span class="pre">2.0</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">±5</span> <span class="pre">um</span></code> pinhole pitch.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-03</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z1</span></code></p></td>
+        <td><p>Collimator Singlet <code class="docutils literal notranslate"><span class="pre">L1</span></code></p></td>
+        <td><p>1</p></td>
+        <td><p>Uncoated UV fused silica, <code class="docutils literal notranslate"><span class="pre">Ø38.1</span> <span class="pre">mm</span></code>, <span class="math notranslate nohighlight">\(f = 32.36\text{ mm}\)</span>, <code class="docutils literal notranslate"><span class="pre">40-20</span></code> scratch-dig.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-04</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z2</span></code></p></td>
+        <td><p>Rotary Reticle Stage</p></td>
+        <td><p>1</p></td>
+        <td><p>Phosphor bronze housing + dry full-complement <span class="math notranslate nohighlight">\(\text{ZrO}_2\)</span> ceramic bearing, <span class="math notranslate nohighlight">\(22.5^\circ\)</span> detents.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-05</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z2</span></code> (<code class="docutils literal notranslate"><span class="pre">T1</span></code>)</p></td>
+        <td><p>Primer Reticles <code class="docutils literal notranslate"><span class="pre">P1</span></code>–<code class="docutils literal notranslate"><span class="pre">P3</span></code></p></td>
+        <td><p>3</p></td>
+        <td><p>Low-reflective <span class="math notranslate nohighlight">\(\text{CrO}_x/\text{Cr}\)</span> on fused silica, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">×</span> <span class="pre">1.5</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">OD</span> <span class="pre">&gt;=</span> <span class="pre">4.0</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">um</span></code> line resolution.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-06</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z2</span></code> (<code class="docutils literal notranslate"><span class="pre">T2</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">4</span></code> Birefringent Canon</p></td>
+        <td><p>1</p></td>
+        <td><p>Patterned quartz/mica retarder or fs-laser <span class="math notranslate nohighlight">\(\text{SiO}_2\)</span> nanograting, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">×</span> <span class="pre">2.0</span> <span class="pre">mm</span></code>, Ch-A <code class="docutils literal notranslate"><span class="pre">280</span> <span class="pre">nm</span></code> / Ch-B <code class="docutils literal notranslate"><span class="pre">560</span> <span class="pre">nm</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-07</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z2</span></code> (<code class="docutils literal notranslate"><span class="pre">T3</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">5</span></code> DAG &amp; Vernier Pair</p></td>
+        <td><p>1</p></td>
+        <td><p>Dual counter-rotating chrome-on-quartz masks, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">×</span> <span class="pre">3.0</span> <span class="pre">mm</span></code>, 7-node graph + 49-bit perimeter ring.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-08</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z3</span></code></p></td>
+        <td><p>Brewster Flats <code class="docutils literal notranslate"><span class="pre">B3a</span></code>, <code class="docutils literal notranslate"><span class="pre">B3b</span></code></p></td>
+        <td><p>2</p></td>
+        <td><p>Uncoated fused silica, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">70</span> <span class="pre">×</span> <span class="pre">3.0</span> <span class="pre">mm</span></code>, <span class="math notranslate nohighlight">\(\lambda/4\)</span> flatness, inclined at <span class="math notranslate nohighlight">\(55.564^\circ\)</span>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-09</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z3</span></code></p></td>
+        <td><p>Orthogonal Analyzer Cradle</p></td>
+        <td><p>1</p></td>
+        <td><p>Anodized Al / brass flexure rotating <code class="docutils literal notranslate"><span class="pre">B3b</span></code> incidence plane <span class="math notranslate nohighlight">\(\alpha_A \in [0^\circ, 90^\circ]\)</span>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-10</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">Z4</span></code></p></td>
+        <td><p>Ground-Silica Screen <code class="docutils literal notranslate"><span class="pre">S4</span></code></p></td>
+        <td><p>1</p></td>
+        <td><p>220-grit diamond-lapped fused silica diffuser, <code class="docutils literal notranslate"><span class="pre">75</span> <span class="pre">×</span> <span class="pre">75</span> <span class="pre">×</span> <span class="pre">2.0</span> <span class="pre">mm</span></code>, rear/front viewable.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MK1-11</span></code></p></td>
+        <td><p>External</p></td>
+        <td><p>Solar Heliostat / LED Source</p></td>
+        <td><p>1</p></td>
+        <td><p>External broadband light input along <span class="math notranslate nohighlight">\(Z\)</span>-axis; zero electrical components inside Mark I.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="benchtop-fabrication-tracks">
+        <h2>Benchtop Fabrication Tracks<a class="headerlink" href="#benchtop-fabrication-tracks" title="Link to this heading">¶</a></h2>
+        <ul class="simple">
+        <li><p><strong>Track I — Rapid Studio Benchtop Build</strong>: Machines <code class="docutils literal notranslate"><span class="pre">MK1-01</span></code> in black-anodized 6061-T6 aluminum, fabricates <code class="docutils literal notranslate"><span class="pre">P0</span></code>–<code class="docutils literal notranslate"><span class="pre">P3</span></code> and <code class="docutils literal notranslate"><span class="pre">P5</span></code> via standard <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">×</span> <span class="pre">50</span> <span class="pre">mm</span></code> photomask lithography, and laminates laser-cut <code class="docutils literal notranslate"><span class="pre">280</span> <span class="pre">nm</span></code> / <code class="docutils literal notranslate"><span class="pre">560</span> <span class="pre">nm</span></code> zero-order retarder film between two optical fused-silica slides for <code class="docutils literal notranslate"><span class="pre">P4</span></code> to validate human and camera cold-boot physics immediately.</p></li>
+        <li><p><strong>Track II — Archival All-Inorganic Build</strong>: Replaces laminated retarders in <code class="docutils literal notranslate"><span class="pre">P4</span></code> with direct femtosecond-laser-written form-birefringent nanogratings in monolithic Corning 7980 fused silica and machines <code class="docutils literal notranslate"><span class="pre">MK1-01</span></code> from annealed fine-grain basalt, eliminating all organic materials for <span class="math notranslate nohighlight">\(10^5\)</span>-year thermal and chemical permanence.</p></li>
+        </ul>
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../architecture/index.html" title="Optical Architecture">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../index.html">Elementarium</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../prototype/index.html" title="Mark I Virtual Prototype"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../log/26.333-mark-i-virtual-prototype.html">Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)</a></li>
+        <li><a href="../log/26.318-mark-i-optical-baseline.html">Inaugural Optical Specification & Mark I Desktop Bench Baseline</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../tags/brewster.html">brewster</a></li>
+        <li><a href="../tags/cad.html">cad</a></li>
+        <li><a href="../tags/elementarium.html">elementarium</a></li>
+        <li><a href="../tags/fused-silica.html">fused-silica</a></li>
+        <li><a href="../tags/geometor-model.html">geometor-model</a></li>
+        <li><a href="../tags/mark-i.html">mark-i</a></li>
+        <li><a href="../tags/optical-bench.html">optical-bench</a></li>
+        <li><a href="../tags/optics.html">optics</a></li>
+        <li><a href="../tags/webgl2.html">webgl2</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../types/log.html">log</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/geometor/elementarium" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/geometor/elementarium/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, GEOMETOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+  <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../_static/js/collection_controls.js?v=35d67a15"></script>
+  <script src="../_static/js/collection_directory.js?v=0928c9d3"></script>
+  <script src="../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../_static/fabrication/mark_i_cad_mesh.js?v=1bdc650a"></script>
+  <script src="../_static/js/elementarium-3d.js?v=01fdceac"></script>
+  <script>window.MathJax = {"options": {"ignoreHtmlClass": ".*|etc-lazy-math", "processHtmlClass": "math|arithmatex", "enableComplexity": true, "makeCollapsible": true, "menuOptions": {"settings": {"zoom": "Click", "zscale": "200%", "collapsible": true, "enrich": true, "speech": false, "braille": false, "assistiveMml": false}}}, "output": {"displayOverflow": "linebreak", "linebreaks": {"inline": true}}}</script>
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  <script src="../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

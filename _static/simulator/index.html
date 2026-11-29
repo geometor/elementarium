@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elementarium Mark I • Passive Optical Bench Virtual Prototype</title>
+  <script src="mark_i_data.js"></script>
+  <style>
+    :root {
+      --bg-void: #05080f;
+      --bg-panel: #0d1422;
+      --bg-card: #111b2d;
+      --border: #243552;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --violet: #c084fc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --sans: system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-void);
+      color: var(--text);
+      font-family: var(--sans);
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, #0b111d 0%, #142036 50%, #0b111d 100%);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--amber);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .title-group { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .title {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    button.coldboot {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .viewports {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 960px) {
+      .viewports { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 760px) {
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-family: var(--mono);
+    }
+    .metric .lbl { font-size: 0.68rem; color: var(--muted); display: block; }
+    .metric .val { font-size: 0.86rem; color: var(--cyan); font-weight: 700; }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 960px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    .ctrl-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .ctrl-card h3 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--amber);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.80rem;
+    }
+    .row label { color: var(--muted); font-family: var(--mono); font-size: 0.74rem; }
+    .row .v { font-family: var(--mono); font-size: 0.75rem; color: var(--green); min-width: 66px; text-align: right; }
+    select, input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+    select {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    .readout-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .readout-box .hdr {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .muted { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+    .ok { color: var(--green); font-family: var(--mono); font-weight: 700; }
+    .warn { color: var(--amber); font-family: var(--mono); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title-group">
+      <span class="badge">MARK I BENCH</span>
+      <span class="title">ELEMENTARIUM • PASSIVE FUSED-SILICA OPTICAL SIMULATOR</span>
+    </div>
+    <div class="presets">
+      <button class="coldboot" data-preset="coldboot">Cold-Boot Reset (T0)</button>
+      <button data-preset="t1_focus">T1: Focal Lock (P1)</button>
+      <button data-preset="t1_brewster_key">T1: Brewster Key (P3)</button>
+      <button data-preset="t2_ch_a">T2: Biref Ch-A (45°)</button>
+      <button data-preset="t2_ch_b">T2: Biref Ch-B (0°)</button>
+      <button data-preset="t3_dag">T3: DAG Cold-Boot (P5)</button>
+    </div>
+  </div>
+
+  <div class="viewports">
+    <div class="panel">
+      <canvas id="canvas-bench-3d" width="640" height="420"></canvas>
+    </div>
+    <div class="panel">
+      <canvas id="canvas-screen-2d" width="480" height="420"></canvas>
+    </div>
+  </div>
+
+  <div class="telemetry-strip">
+    <div class="metric">
+      <span class="lbl">ACTIVE STRATUM / PLATE</span>
+      <span class="val" id="tel-tier">T0 • P0</span>
+    </div>
+    <div class="metric">
+      <span class="lbl">SCREEN BLUR (CIRCLE OF CONFUSION)</span>
+      <span class="val" id="tel-coc">0.030 mm</span>
+    </div>
+    <div class="metric">
+      <span class="lbl">2-FACE DIELECTRIC FRESNEL</span>
+      <span class="val" id="tel-rs-rp">Unpolarized</span>
+    </div>
+    <div class="metric">
+      <span class="lbl">LINEAR POLARIZATION PURITY (P)</span>
+      <span class="val" id="tel-pol">0.00%</span>
+    </div>
+  </div>
+
+  <div class="controls-grid">
+    <div class="ctrl-card">
+      <h3>1. Illumination &amp; Collimator (Z0–Z1)</h3>
+      <div class="row">
+        <label for="sel-source">Light Source</label>
+      </div>
+      <div class="row">
+        <select id="sel-source">
+          <option value="solar">Solar Heliostat (5778 K)</option>
+          <option value="led">Bench Pinhole LED (5000 K)</option>
+          <option value="torch">Flame / Torch (2200 K)</option>
+          <option value="laser532">Monochromatic 532 nm</option>
+        </select>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="chk-lens" checked /> Insert L1 Singlet</label>
+        <button id="btn-snap-phi" type="button">Snap u·φ (32.36)</button>
+      </div>
+      <div class="row">
+        <label for="rng-lens-z">L1 Rail z₁</label>
+        <span class="v" id="val-lens-z">32.36 mm</span>
+      </div>
+      <input type="range" id="rng-lens-z" min="16.0" max="48.0" step="0.05" value="32.36" />
+    </div>
+
+    <div class="ctrl-card">
+      <h3>2. Quartz Reticle Stage (Z2 = 52.36 mm)</h3>
+      <div class="row">
+        <label for="sel-plate">Mounted 50×50 mm Plate</label>
+      </div>
+      <div class="row">
+        <select id="sel-plate">
+          <option value="P0">P0 (T0): Vesica Keystone &amp; Gauge</option>
+          <option value="P1">P1 (T1): Harmonic Cross-Ratio Lock</option>
+          <option value="P2">P2 (T1): (3,4,5) Quadrance Lattice</option>
+          <option value="P3">P3 (T1): Brewster 90° Ray Key</option>
+          <option value="P4">P4 (T2): Dual-Azimuth Waveplate</option>
+          <option value="P5">P5 (T3): Hexagonal DAG &amp; 49-Bit Ring</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="rng-rot">ZrO₂ Stage Azimuth β</label>
+        <span class="v" id="val-rot">0.0°</span>
+      </div>
+      <input type="range" id="rng-rot" min="0" max="180" step="0.5" value="0" />
+      <div class="row" style="margin-top:4px;">
+        <label for="rng-vernier">P5 Vernier Node Selector</label>
+        <span class="v" id="val-vernier">0°</span>
+      </div>
+      <input type="range" id="rng-vernier" min="0" max="310" step="51.5" value="0" />
+    </div>
+
+    <div class="ctrl-card">
+      <h3>3. Brewster Glass Stage (Z3 = 84.72 mm)</h3>
+      <div class="row">
+        <label><input type="checkbox" id="chk-brewster" /> Insert SiO₂ Brewster Flats</label>
+        <button id="btn-snap-brewster" type="button">Lock 55.56° / 90°</button>
+      </div>
+      <div class="row">
+        <label for="rng-theta">Incidence Angle θᵢ</label>
+        <span class="v" id="val-theta">55.56°</span>
+      </div>
+      <input type="range" id="rng-theta" min="20.0" max="78.0" step="0.05" value="55.56" />
+      <div class="row" style="margin-top:4px;">
+        <label for="rng-alpha">Analyzer Azimuth α_A</label>
+        <span class="v" id="val-alpha">90°</span>
+      </div>
+      <input type="range" id="rng-alpha" min="0" max="90" step="1" value="90" />
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="readout-box">
+      <div class="hdr">Plate Specification &amp; Epistemic Role</div>
+      <div id="plate-readout"></div>
+    </div>
+    <div class="readout-box">
+      <div class="hdr">Optical Sensor Cold-Boot Telemetry</div>
+      <div id="decoder-output"></div>
+    </div>
+  </div>
+
+  <script src="mark_i_bench.js"></script>
+</body>
+</html>

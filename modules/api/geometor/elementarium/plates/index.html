@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/elementarium/modules/api/geometor/elementarium/plates/" />
-  <meta name="description" content="Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter." />
+  <meta name="description" content="Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters." />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="geometor.elementarium.plates — Elementarium • GEOMETOR" />
-  <meta property="og:description" content="Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter." />
+  <meta property="og:description" content="Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters." />
   <meta property="og:url" content="https://geometor.github.io/elementarium/modules/api/geometor/elementarium/plates/" />
   <meta property="og:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Elementarium — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="geometor.elementarium.plates — Elementarium • GEOMETOR" />
-  <meta name="twitter:description" content="Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter." />
+  <meta name="twitter:description" content="Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters." />
   <meta name="twitter:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Elementarium — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,6 +33,8 @@
   <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=74ac3328" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/elementarium-3d.css?v=8232d529" />
   <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="../../../../../_static/favicon.ico" />
 </head>
@@ -57,10 +59,16 @@
           <a href="../../../../../architecture/index.html"  >Optical Architecture</a>
         </li>
         <li>
+          <a href="../../../../../design/index.html"  >Engineering Design & BOM</a>
+        </li>
+        <li>
           <a href="../../../../../glossary.html"  >Glossary</a>
         </li>
         <li>
-          <a href="../../../../../prototype/index.html"  >Mark I Desktop Prototype</a>
+          <a href="../../../../../prototype/index.html"  >Mark I Virtual Prototype</a>
+        </li>
+        <li>
+          <a href="../../../../../fabrication/index.html"  >3D CAD & Fabrication</a>
         </li>
         <li>
           <a href="../../../../../log/index.html"  >Log</a>
@@ -69,10 +77,10 @@
           <a href="../../../../../primer/index.html"  >Zero-Context Primer</a>
         </li>
         <li>
-          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+          <a href="../../../../../recovery/index.html"  >Cold-Boot Recovery Model</a>
         </li>
         <li>
-          <a href="../../../../../recovery/index.html"  >Cold-Boot Recovery Model</a>
+          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
         </li>
       </ul>
     </nav>
@@ -92,12 +100,21 @@
       <div class="content body book-content" role="main">
         <section class="level-1" id="module-geometor.elementarium.plates">
         <span id="geometor-elementarium-plates"></span><h1>geometor.elementarium.plates<a class="headerlink" href="#module-geometor.elementarium.plates" title="Link to this heading">¶</a></h1>
-        <p>Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter.</p>
+        <p>Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters.</p>
         <section class="level-2" id="attributes">
         <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
         <tbody>
         <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.PRIMER_PLATES" title="geometor.elementarium.plates.PRIMER_PLATES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PRIMER_PLATES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.DAG_NODES" title="geometor.elementarium.plates.DAG_NODES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DAG_NODES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.DAG_EDGES" title="geometor.elementarium.plates.DAG_EDGES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DAG_EDGES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.PLATE_BUILDERS" title="geometor.elementarium.plates.PLATE_BUILDERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PLATE_BUILDERS</span></code></a></p></td>
         <td><p></p></td>
         </tr>
         </tbody>
@@ -111,7 +128,7 @@
         <td><p>Metadata for a single zero-context optical plate in the Mark I prototype.</p></td>
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.PlatesMixin" title="geometor.elementarium.plates.PlatesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlatesMixin</span></code></a></p></td>
-        <td><p>Mixin for Elementarium class providing Primer plate lookup and SVG export.</p></td>
+        <td><p>Mixin for Elementarium class providing Primer plate models and SVG/JS exporters.</p></td>
         </tr>
         </tbody>
         </table>
@@ -120,11 +137,38 @@
         <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
         <tbody>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.render_keystone_svg" title="geometor.elementarium.plates.render_keystone_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_keystone_svg</span></code></a>() → str</p></td>
-        <td><p>Render a 1:1 50 mm x 50 mm SVG reticle mask for Plate 0 (Vesica Keystone).</p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_p1_harmonic_model" title="geometor.elementarium.plates.build_p1_harmonic_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_p1_harmonic_model</span></code></a>() → geometor.model.Model</p></td>
+        <td><p>Build exact float-free Plate 1: Complete Quadrangle &amp; Harmonic Focus Lock.</p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.export_plate_svg" title="geometor.elementarium.plates.export_plate_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_plate_svg</span></code></a>(output_path) → pathlib.Path</p></td>
-        <td><p>Write the 1:1 50 mm x 50 mm Plate 0 SVG reticle mask to disk.</p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_p2_quadrance_model" title="geometor.elementarium.plates.build_p2_quadrance_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_p2_quadrance_model</span></code></a>() → geometor.model.Model</p></td>
+        <td><p>Build exact float-free Plate 2: (3, 4, 5) Orthogonal Quadrance &amp; Altitude Partition.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_p3_brewster_model" title="geometor.elementarium.plates.build_p3_brewster_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_p3_brewster_model</span></code></a>() → geometor.model.Model</p></td>
+        <td><p>Build exact float-free Plate 3: Brewster Right-Angle Reflection/Refraction Key.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_p4_birefringent_model" title="geometor.elementarium.plates.build_p4_birefringent_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_p4_birefringent_model</span></code></a>() → geometor.model.Model</p></td>
+        <td><p>Build exact float-free Plate 4: Dual-Azimuth Birefringent Pentagram &amp; Wave Shells.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_p5_dag_seed_model" title="geometor.elementarium.plates.build_p5_dag_seed_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_p5_dag_seed_model</span></code></a>() → geometor.model.Model</p></td>
+        <td><p>Build exact float-free Plate 5: 7-Node Hexagonal Constructive Seed DAG.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.build_plate_model" title="geometor.elementarium.plates.build_plate_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_plate_model</span></code></a>(plate_id) → geometor.model.Model</p></td>
+        <td><p>Construct the exact float-free <code class="docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for <code class="docutils literal notranslate"><span class="pre">plate_id</span></code> (<cite>P0</cite>..`P5`).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.render_plate_svg" title="geometor.elementarium.plates.render_plate_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_plate_svg</span></code></a>(plate_id) → str</p></td>
+        <td><p>Render a 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for any plate <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.render_keystone_svg" title="geometor.elementarium.plates.render_keystone_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_keystone_svg</span></code></a>() → str</p></td>
+        <td><p>Render the 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.export_plate_svg" title="geometor.elementarium.plates.export_plate_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_plate_svg</span></code></a>(output_path[, plate_id]) → pathlib.Path</p></td>
+        <td><p>Write a 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for <code class="docutils literal notranslate"><span class="pre">plate_id</span></code> to disk.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#geometor.elementarium.plates.export_all_plates" title="geometor.elementarium.plates.export_all_plates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_all_plates</span></code></a>(output_dir) → list[pathlib.Path]</p></td>
+        <td><p>Export 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle masks for all Mark I plates <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#geometor.elementarium.plates.export_prototype_data_js" title="geometor.elementarium.plates.export_prototype_data_js"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_prototype_data_js</span></code></a>(output_path) → pathlib.Path</p></td>
+        <td><p>Export canonical exact-model geometry and optical constants to <code class="docutils literal notranslate"><span class="pre">mark_i_data.js</span></code>.</p></td>
         </tr>
         </tbody>
         </table>
@@ -138,6 +182,11 @@
         <dl class="py attribute">
         <dt class="sig sig-object py" id="geometor.elementarium.plates.PrimerPlate.plate_id">
         <span class="sig-name descname"><span class="pre">plate_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#geometor.elementarium.plates.PrimerPlate.plate_id" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.PrimerPlate.slug">
+        <span class="sig-name descname"><span class="pre">slug</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#geometor.elementarium.plates.PrimerPlate.slug" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py attribute">
@@ -172,30 +221,126 @@
         <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">PRIMER_PLATES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#geometor.elementarium.plates.PrimerPlate" title="geometor.elementarium.plates.PrimerPlate"><span class="pre">PrimerPlate</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PRIMER_PLATES" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
+        <dl class="py data">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.DAG_NODES">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">DAG_NODES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">((0,</span> <span class="pre">'I.1',</span> <span class="pre">'Equilateral</span> <span class="pre">Triangle</span> <span class="pre">&amp;</span> <span class="pre">Vesica</span> <span class="pre">Locus'),</span> <span class="pre">(1,</span> <span class="pre">'I.2',</span> <span class="pre">'Transfer</span> <span class="pre">of</span> <span class="pre">Equal</span> <span class="pre">Segment'),</span> <span class="pre">(2,...</span></span><a class="headerlink" href="#geometor.elementarium.plates.DAG_NODES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.DAG_EDGES">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">DAG_EDGES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">((0,</span> <span class="pre">1),</span> <span class="pre">(1,</span> <span class="pre">2),</span> <span class="pre">(0,</span> <span class="pre">3),</span> <span class="pre">(2,</span> <span class="pre">3),</span> <span class="pre">(0,</span> <span class="pre">4),</span> <span class="pre">(3,</span> <span class="pre">4),</span> <span class="pre">(0,</span> <span class="pre">5),</span> <span class="pre">(2,</span> <span class="pre">5),</span> <span class="pre">(4,</span> <span class="pre">5),</span> <span class="pre">(0,</span> <span class="pre">6),</span> <span class="pre">(5,</span> <span class="pre">6))</span></span><a class="headerlink" href="#geometor.elementarium.plates.DAG_EDGES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
         <dl class="py function">
-        <dt class="sig sig-object py" id="geometor.elementarium.plates.render_keystone_svg">
-        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">render_keystone_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.render_keystone_svg" title="Link to this definition">¶</a></dt>
-        <dd><p>Render a 1:1 50 mm x 50 mm SVG reticle mask for Plate 0 (Vesica Keystone).</p>
-        <p>Evaluates exact SymPy algebraic coordinates from <code class="xref py py-func docutils literal notranslate"><span class="pre">build_keystone_plate_model()</span></code>
-        strictly at the SVG serialization boundary, mapping unit chord <code class="docutils literal notranslate"><span class="pre">|AB|</span> <span class="pre">=</span> <span class="pre">1</span></code>
-        to <code class="docutils literal notranslate"><span class="pre">unit_chord_mm</span> <span class="pre">=</span> <span class="pre">20</span> <span class="pre">mm</span></code> centered on a <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> quartz reticle.</p>
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_p1_harmonic_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_p1_harmonic_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_p1_harmonic_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build exact float-free Plate 1: Complete Quadrangle &amp; Harmonic Focus Lock.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_p2_quadrance_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_p2_quadrance_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_p2_quadrance_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build exact float-free Plate 2: (3, 4, 5) Orthogonal Quadrance &amp; Altitude Partition.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_p3_brewster_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_p3_brewster_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_p3_brewster_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build exact float-free Plate 3: Brewster Right-Angle Reflection/Refraction Key.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_p4_birefringent_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_p4_birefringent_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_p4_birefringent_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build exact float-free Plate 4: Dual-Azimuth Birefringent Pentagram &amp; Wave Shells.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_p5_dag_seed_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_p5_dag_seed_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_p5_dag_seed_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build exact float-free Plate 5: 7-Node Hexagonal Constructive Seed DAG.</p>
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.PLATE_BUILDERS">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">PLATE_BUILDERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">geometor.model.Model</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PLATE_BUILDERS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.build_plate_model">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">build_plate_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plate_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.build_plate_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Construct the exact float-free <code class="docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for <code class="docutils literal notranslate"><span class="pre">plate_id</span></code> (<cite>P0</cite>..`P5`).</p>
         <dl class="field-list simple">
-        <dt class="field-odd">Returns<span class="colon">:</span></dt>
-        <dd class="field-odd"><p>Complete SVG document string with physical <code class="docutils literal notranslate"><span class="pre">mm</span></code> dimensions and <code class="docutils literal notranslate"><span class="pre">.euclid-graphic</span></code> styling.</p>
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>plate_id</strong> – Plate identifier <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Verified exact <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code>.</p>
         </dd>
         </dl>
         </dd></dl>
 
         <dl class="py function">
-        <dt class="sig sig-object py" id="geometor.elementarium.plates.export_plate_svg">
-        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">export_plate_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.export_plate_svg" title="Link to this definition">¶</a></dt>
-        <dd><p>Write the 1:1 50 mm x 50 mm Plate 0 SVG reticle mask to disk.</p>
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.render_plate_svg">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">render_plate_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plate_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.render_plate_svg" title="Link to this definition">¶</a></dt>
+        <dd><p>Render a 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for any plate <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p>
         <dl class="field-list simple">
         <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-        <dd class="field-odd"><p><strong>output_path</strong> – Destination file path for the generated SVG.</p>
+        <dd class="field-odd"><p><strong>plate_id</strong> – Plate identifier <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p>
         </dd>
         <dt class="field-even">Returns<span class="colon">:</span></dt>
-        <dd class="field-even"><p>Resolved path to the written SVG file.</p>
+        <dd class="field-even"><p>Complete SVG document string with <code class="docutils literal notranslate"><span class="pre">50mm</span> <span class="pre">x</span> <span class="pre">50mm</span></code> physical dimensions.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.render_keystone_svg">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">render_keystone_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.render_keystone_svg" title="Link to this definition">¶</a></dt>
+        <dd><p>Render the 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for <code class="docutils literal notranslate"><span class="pre">Plate</span> <span class="pre">0</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.export_plate_svg">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">export_plate_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plate_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'P0'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.export_plate_svg" title="Link to this definition">¶</a></dt>
+        <dd><p>Write a 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle mask for <code class="docutils literal notranslate"><span class="pre">plate_id</span></code> to disk.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>output_path</strong> – Destination file path.</p></li>
+        <li><p><strong>plate_id</strong> – Plate identifier <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5`` (default <code class="docutils literal notranslate"><span class="pre">P0</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Resolved written SVG path.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.export_all_plates">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">export_all_plates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#geometor.elementarium.plates.export_all_plates" title="Link to this definition">¶</a></dt>
+        <dd><p>Export 1:1 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">mm</span> <span class="pre">x</span> <span class="pre">50</span> <span class="pre">mm</span></code> SVG reticle masks for all Mark I plates <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>output_dir</strong> – Directory where <code class="docutils literal notranslate"><span class="pre">plate_*.svg</span></code> files will be written.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Ordered list of written SVG paths.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.export_prototype_data_js">
+        <span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">export_prototype_data_js</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.export_prototype_data_js" title="Link to this definition">¶</a></dt>
+        <dd><p>Export canonical exact-model geometry and optical constants to <code class="docutils literal notranslate"><span class="pre">mark_i_data.js</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>output_path</strong> – Destination <code class="docutils literal notranslate"><span class="pre">.js</span></code> path for the Virtual Prototype bundle.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Resolved written file path.</p>
         </dd>
         </dl>
         </dd></dl>
@@ -203,11 +348,11 @@
         <dl class="py class">
         <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin">
         <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">geometor.elementarium.plates.</span></span><span class="sig-name descname"><span class="pre">PlatesMixin</span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin" title="Link to this definition">¶</a></dt>
-        <dd><p>Mixin for Elementarium class providing Primer plate lookup and SVG export.</p>
+        <dd><p>Mixin for Elementarium class providing Primer plate models and SVG/JS exporters.</p>
         <dl class="py property">
         <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin.plates">
         <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">plates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#geometor.elementarium.plates.PrimerPlate" title="geometor.elementarium.plates.PrimerPlate"><span class="pre">PrimerPlate</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin.plates" title="Link to this definition">¶</a></dt>
-        <dd><p>Return the ordered Mark I Primer plate catalog.</p>
+        <dd><p>Return the ordered Mark I Primer plate catalog (<cite>P0</cite>..`P5`).</p>
         </dd></dl>
 
         <dl class="py method">
@@ -228,9 +373,27 @@
         </dd></dl>
 
         <dl class="py method">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin.build_plate">
+        <span class="sig-name descname"><span class="pre">build_plate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plate_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin.build_plate" title="Link to this definition">¶</a></dt>
+        <dd><p>Construct the exact float-free <code class="docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for <code class="docutils literal notranslate"><span class="pre">plate_id</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py method">
         <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin.export_keystone_svg">
         <span class="sig-name descname"><span class="pre">export_keystone_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin.export_keystone_svg" title="Link to this definition">¶</a></dt>
         <dd><p>Export Plate 0 (Vesica Keystone) 1:1 SVG reticle mask to <code class="docutils literal notranslate"><span class="pre">output_path</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin.export_all_plate_svgs">
+        <span class="sig-name descname"><span class="pre">export_all_plate_svgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin.export_all_plate_svgs" title="Link to this definition">¶</a></dt>
+        <dd><p>Export 1:1 SVG reticle masks for all six Mark I plates <code class="docutils literal notranslate"><span class="pre">P0</span></code>..``P5``.</p>
+        </dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="geometor.elementarium.plates.PlatesMixin.export_simulator_bundle">
+        <span class="sig-name descname"><span class="pre">export_simulator_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#geometor.elementarium.plates.PlatesMixin.export_simulator_bundle" title="Link to this definition">¶</a></dt>
+        <dd><p>Export canonical <code class="docutils literal notranslate"><span class="pre">mark_i_data.js</span></code> bundle for the Virtual Prototype.</p>
         </dd></dl>
 
         </dd></dl>
@@ -275,6 +438,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.333-mark-i-virtual-prototype.html">Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)</a></li>
         <li><a href="../../../../../log/26.318-mark-i-optical-baseline.html">Inaugural Optical Specification & Mark I Desktop Bench Baseline</a></li>
       </ul>
     </aside>
@@ -282,11 +446,14 @@
       <h3>Tags</h3>
       <ul>
         <li><a href="../../../../../tags/brewster.html">brewster</a></li>
+        <li><a href="../../../../../tags/cad.html">cad</a></li>
         <li><a href="../../../../../tags/elementarium.html">elementarium</a></li>
         <li><a href="../../../../../tags/fused-silica.html">fused-silica</a></li>
         <li><a href="../../../../../tags/geometor-model.html">geometor-model</a></li>
         <li><a href="../../../../../tags/mark-i.html">mark-i</a></li>
+        <li><a href="../../../../../tags/optical-bench.html">optical-bench</a></li>
         <li><a href="../../../../../tags/optics.html">optics</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
@@ -314,13 +481,16 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=a58bc63e"></script>
+  <script src="../../../../../_static/documentation_options.js?v=938c9ccc"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=35d67a15"></script>
   <script src="../../../../../_static/js/collection_directory.js?v=0928c9d3"></script>
-  <script src="../../../../../_static/js/geometor_interactive.js?v=219c1955"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
   <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/fabrication/mark_i_cad_mesh.js?v=1bdc650a"></script>
+  <script src="../../../../../_static/js/elementarium-3d.js?v=01fdceac"></script>
   <script src="../../../../../_static/js/search_highlight.js"></script>
 
 </body>

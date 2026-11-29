@@ -1,0 +1,117 @@
+geometor.elementarium.design
+============================
+
+.. py:module:: geometor.elementarium.design
+
+.. autoapi-nested-parse::
+
+   Mark I Desktop Prototype mechanical layout, Bill of Materials, and CAD SVG exporter.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   geometor.elementarium.design.MARK_I_BOM
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   geometor.elementarium.design.BomItem
+   geometor.elementarium.design.DesignMixin
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   geometor.elementarium.design.render_bench_blueprint_svg
+   geometor.elementarium.design.export_bench_blueprint_svg
+
+
+Module Contents
+---------------
+
+.. py:class:: BomItem
+
+   Single engineering component in the Mark I Desktop Optical Prototype BOM.
+
+
+   .. py:attribute:: part_id
+      :type:  str
+
+
+   .. py:attribute:: station
+      :type:  str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: qty
+      :type:  int
+
+
+   .. py:attribute:: material
+      :type:  str
+
+
+   .. py:attribute:: dimensions
+      :type:  str
+
+
+   .. py:attribute:: specification
+      :type:  str
+
+
+.. py:data:: MARK_I_BOM
+   :type:  tuple[BomItem, ...]
+
+.. py:function:: render_bench_blueprint_svg(spec: geometor.elementarium.bench.MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> str
+
+   Render a multi-view engineering blueprint SVG of the Mark I Desktop Prototype.
+
+   Includes:
+   - Side Elevation (Z-axis optical train from Z0=0 mm to Z4=137.082 mm on 180 mm rail)
+   - Exact Golden Recurrence dimension callouts (u, u*phi, u*phi^2, u*phi^3, u*phi^4)
+   - Right-Angle Brewster Reflection/Refraction geometric inset (theta_B + theta_t = 90 deg)
+
+   :param spec: Mark I bench geometric specification.
+
+   :returns: Standalone engineering blueprint SVG string.
+
+
+.. py:function:: export_bench_blueprint_svg(output_path: pathlib.Path) -> pathlib.Path
+
+   Write the Mark I engineering blueprint SVG to ``output_path``.
+
+   :param output_path: Target SVG file path.
+
+   :returns: Resolved written file path.
+
+
+.. py:class:: DesignMixin
+
+   Mixin for Elementarium class providing BOM and CAD blueprint access.
+
+
+   .. py:property:: bom
+      :type: tuple[BomItem, ...]
+
+
+      Return the 11-item Mark I Desktop Prototype Bill of Materials.
+
+
+   .. py:method:: export_blueprint_svg(output_path: pathlib.Path) -> pathlib.Path
+
+      Export the Mark I multi-view engineering blueprint SVG.
+
+
+

@@ -1,0 +1,21 @@
+:type: log
+:date: 26.333-072600
+:author: phi
+:tags: mark-i, webgl2, cad, optical-bench
+
+Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)
+==============================================================================
+
+.. summary::
+
+   Merged ``feature/mark-i-virtual-prototype`` into ``main`` for ``v0.2.0``,
+   delivering exact P0–P5 reticle models, Fresnel/Jones optical physics,
+   watertight STL fabrication builders, the ``.. elementarium-3d::`` Sphinx
+   viewer, and the WebGL2 chromatic Sellmeier dispersion bench.
+
+Verification
+------------
+
+- **14/14** unit tests passing in ``pytest``.
+- Reconciled ``main`` medallion branding and ``README.md``, refreshed social
+  banners, and verified clean ``publish build``.

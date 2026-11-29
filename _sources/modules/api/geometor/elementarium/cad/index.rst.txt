@@ -1,0 +1,173 @@
+geometor.elementarium.cad
+=========================
+
+.. py:module:: geometor.elementarium.cad
+
+.. autoapi-nested-parse::
+
+   Parametric watertight 3D CAD solid generator (.stl / .obj) for Mark I hardware.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   geometor.elementarium.cad.Vec3
+   geometor.elementarium.cad.Vec2
+   geometor.elementarium.cad.Tri
+   geometor.elementarium.cad.OPTICAL_CENTER_Z_MM
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   geometor.elementarium.cad.SolidMesh
+   geometor.elementarium.cad.CadMixin
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   geometor.elementarium.cad.build_mark_i_cad_assembly
+   geometor.elementarium.cad.export_cad_package
+
+
+Module Contents
+---------------
+
+.. py:data:: Vec3
+
+.. py:data:: Vec2
+
+.. py:data:: Tri
+
+.. py:data:: OPTICAL_CENTER_Z_MM
+   :type:  float
+   :value: 64.0
+
+
+   Optical axis elevation Z_opt above bench table datum z = 0.0 mm (40 mm above rail top).
+
+.. py:class:: SolidMesh
+
+   Watertight 3D triangle mesh in millimeters (X transverse, Y optical axis, Z vertical).
+
+
+   .. py:attribute:: part_id
+      :type:  str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: material
+      :type:  str
+
+
+   .. py:attribute:: color_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: opacity
+      :type:  float
+
+
+   .. py:attribute:: explode_offset
+      :type:  Vec3
+
+
+   .. py:attribute:: vertices
+      :type:  list[Vec3]
+
+
+   .. py:attribute:: triangles
+      :type:  list[Tri]
+
+
+   .. py:attribute:: station_group
+      :type:  str
+      :value: 'rail'
+
+
+
+   .. py:attribute:: kinematic_role
+      :type:  str
+      :value: 'static'
+
+
+
+   .. py:attribute:: pivot_mm
+      :type:  Vec3
+
+
+   .. py:method:: bounds() -> tuple[Vec3, Vec3]
+
+      Return axis-aligned bounding box ``(min_xyz, max_xyz)`` in millimeters.
+
+
+
+   .. py:method:: signed_volume_mm3() -> float
+
+      Compute exact signed enclosed volume in cubic millimeters.
+
+
+
+   .. py:method:: is_watertight() -> bool
+
+      Verify every directed half-edge ``(u, v)`` has a unique opposite ``(v, u)``.
+
+
+
+   .. py:method:: to_binary_stl() -> bytes
+
+      Serialize mesh as standard binary STL bytes (millimeters).
+
+
+
+.. py:function:: build_mark_i_cad_assembly(spec: geometor.elementarium.bench.MarkIBenchSpec = DEFAULT_MARK_I_BENCH) -> list[SolidMesh]
+
+   Generate the complete 1:1 millimeter watertight 3D CAD assembly for Mark I.
+
+   Coordinate convention (millimeters):
+   - ``X``: Transverse horizontal (``-40..+40 mm`` across the rail)
+   - ``Y``: Optical propagation axis (``Y0 = 0.000 mm`` through ``Y4 = 137.082 mm``)
+   - ``Z``: Vertical height above optical table (rail top ``24 mm``, optical center ``64 mm``)
+
+   :param spec: Mark I geometric specification.
+
+   :returns: Ordered list of watertight :class:`SolidMesh` parts (mechanical mounts + quartz optics).
+
+
+.. py:function:: export_cad_package(output_dir: pathlib.Path) -> dict[str, pathlib.Path]
+
+   Export individual binary ``.stl`` mechanical parts, ``.obj/.mtl`` assembly, and web viewer JS.
+
+   :param output_dir: Target directory (e.g., ``docsrc/_static/fabrication``).
+
+   :returns: Mapping of artifact keys to resolved file paths.
+
+
+.. py:class:: CadMixin
+
+   Mixin for Elementarium class providing watertight 3D CAD assembly & STL export.
+
+
+   .. py:method:: build_cad_assembly() -> list[SolidMesh]
+
+      Construct all watertight 3D CAD parts for the Mark I Desktop Prototype.
+
+
+
+   .. py:method:: export_cad_files(output_dir: pathlib.Path) -> dict[str, pathlib.Path]
+
+      Export binary STL parts, Wavefront OBJ/MTL assembly, and interactive CAD JS.
+
+
+

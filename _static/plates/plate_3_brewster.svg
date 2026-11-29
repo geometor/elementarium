@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="50mm" viewBox="0 0 50.00 50.00" class="euclid-graphic elementarium-reticle" data-plate="P3">
+  <rect x="0.50" y="0.50" width="49.00" height="49.00" fill="#0b0e14" stroke="#8aa2c8" stroke-width="0.25" rx="1.0"/>
+  <line x1="2.50" y1="25.0000" x2="47.50" y2="25.0000" stroke="#2f3f58" stroke-width="0.11" stroke-dasharray="0.8,0.6"/>
+  <line x1="3.0000" y1="25.0000" x2="43.5000" y2="25.0000" stroke="#5c7089" stroke-width="0.15" data-id="SiO2_Surface" class="axis"/>
+  <line x1="25.0000" y1="47.0000" x2="25.0000" y2="6.5000" stroke="#5c7089" stroke-width="0.15" data-id="Normal" class="bisector"/>
+  <line x1="3.0000" y1="3.0000" x2="37.6755" y2="33.6908" stroke="#5c7089" stroke-width="0.15" data-id="[ In O ]" class="vesica"/>
+  <line x1="5.2058" y1="38.5716" x2="47.0000" y2="4.6426" stroke="#e5c07b" stroke-width="0.15" data-id="[ O Refl ]" class="golden"/>
+  <line x1="11.4284" y1="5.2058" x2="45.3574" y2="47.0000" stroke="#5c7089" stroke-width="0.15" data-id="[ O Refr ]" class="vesica"/>
+  <line x1="3.0000" y1="35.5000" x2="43.5000" y2="35.5000" stroke="#5c7089" stroke-width="0.15" data-id="SiO2_Base" class="axis"/>
+  <circle cx="25.0000" cy="25.0000" r="17.5000" fill="none" stroke="#61afef" stroke-width="0.18" data-id="( O 1 )" class="vesica"/>
+  <circle cx="25.0000" cy="25.0000" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="O" class="given aperture"/>
+  <circle cx="7.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="S_L" class="given"/>
+  <circle cx="42.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="S_R" class="given"/>
+  <circle cx="25.0000" cy="7.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="N_top" class="given"/>
+  <circle cx="25.0000" cy="42.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="N_bot" class="given"/>
+  <circle cx="7.9842" cy="13.3333" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="RayIn" class="aperture"/>
+  <circle cx="42.0158" cy="13.3333" r="0.54" fill="#ffffff" stroke="#0b0e14" stroke-width="0.11" data-id="RayRefl" class="golden_stop"/>
+  <circle cx="36.6667" cy="42.0158" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="RayRefr" class="keystone"/>
+  <circle cx="7.5000" cy="35.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="Slab_L" class="keystone"/>
+  <circle cx="42.5000" cy="35.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="Slab_R" class="keystone"/>
+</svg>

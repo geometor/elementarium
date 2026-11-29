@@ -1,0 +1,99 @@
+geometor.elementarium.sphinx_ext
+================================
+
+.. py:module:: geometor.elementarium.sphinx_ext
+
+.. autoapi-nested-parse::
+
+   Sphinx extension providing the ``.. elementarium-3d::`` interactive component directive.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   geometor.elementarium.sphinx_ext.VALID_PRESETS
+   geometor.elementarium.sphinx_ext.VALID_MODES
+   geometor.elementarium.sphinx_ext.PRESET_LABELS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   geometor.elementarium.sphinx_ext.SphinxAppProtocol
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   geometor.elementarium.sphinx_ext.render_viewer_html
+   geometor.elementarium.sphinx_ext.setup
+
+
+Module Contents
+---------------
+
+.. py:data:: VALID_PRESETS
+   :type:  tuple[str, ...]
+   :value: ('full_bench', 'rail_mk1_01', 'station_z0', 'station_z1', 'station_z2', 'station_z3',...
+
+
+.. py:data:: VALID_MODES
+   :type:  tuple[str, ...]
+   :value: ('cold_boot', 'prismatic_spectrum', 'wave_rotor', 'kinematic_assembly', 'manual')
+
+
+.. py:data:: PRESET_LABELS
+   :type:  dict[str, str]
+
+.. py:class:: SphinxAppProtocol
+
+   Bases: :py:obj:`Protocol`
+
+
+   Structural protocol for Sphinx ``Application`` registration.
+
+
+   .. py:method:: add_directive(name: str, cls: type[object]) -> None
+
+      Register a custom Docutils directive.
+
+
+
+   .. py:method:: add_css_file(filename: str) -> None
+
+      Register a static stylesheet.
+
+
+
+   .. py:method:: add_js_file(filename: str) -> None
+
+      Register a static JavaScript file.
+
+
+
+.. py:function:: render_viewer_html(preset: str = 'full_bench', *, mode: str = 'cold_boot', height: str = '640px', compact: bool = False, explode: int = 0, title: str | None = None) -> str
+
+   Render HTML mount markup for an interactive 3D Elementarium component viewer.
+
+   :param preset: Initial component or bench preset key.
+   :param mode: Initial activity animation mode.
+   :param height: CSS viewport height when inline in RST prose.
+   :param compact: If True, render a compact inline component card (expandable via ``F``).
+   :param explode: Initial kinematic explode percentage ``0..100``.
+   :param title: Optional custom header label for compact cards.
+
+   :returns: HTML string mounted automatically by ``elementarium-3d.js``.
+
+
+.. py:function:: setup(app: SphinxAppProtocol) -> dict[str, object]
+
+   Register ``.. elementarium-3d::`` directive and static CSS/JS assets in Sphinx.
+
+

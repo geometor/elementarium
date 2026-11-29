@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/elementarium/modules/api/geometor/elementarium/elementarium/" />
-  <meta name="description" content="Main Elementarium coordinator composing optical tier, bench, and plate mixins." />
+  <meta name="description" content="Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins." />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="geometor.elementarium.elementarium — Elementarium • GEOMETOR" />
-  <meta property="og:description" content="Main Elementarium coordinator composing optical tier, bench, and plate mixins." />
+  <meta property="og:description" content="Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins." />
   <meta property="og:url" content="https://geometor.github.io/elementarium/modules/api/geometor/elementarium/elementarium/" />
   <meta property="og:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Elementarium — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="geometor.elementarium.elementarium — Elementarium • GEOMETOR" />
-  <meta name="twitter:description" content="Main Elementarium coordinator composing optical tier, bench, and plate mixins." />
+  <meta name="twitter:description" content="Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins." />
   <meta name="twitter:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Elementarium — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,6 +33,8 @@
   <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=74ac3328" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/elementarium-3d.css?v=8232d529" />
   <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="../../../../../_static/favicon.ico" />
 </head>
@@ -57,10 +59,16 @@
           <a href="../../../../../architecture/index.html"  >Optical Architecture</a>
         </li>
         <li>
+          <a href="../../../../../design/index.html"  >Engineering Design & BOM</a>
+        </li>
+        <li>
           <a href="../../../../../glossary.html"  >Glossary</a>
         </li>
         <li>
-          <a href="../../../../../prototype/index.html"  >Mark I Desktop Prototype</a>
+          <a href="../../../../../prototype/index.html"  >Mark I Virtual Prototype</a>
+        </li>
+        <li>
+          <a href="../../../../../fabrication/index.html"  >3D CAD & Fabrication</a>
         </li>
         <li>
           <a href="../../../../../log/index.html"  >Log</a>
@@ -69,10 +77,10 @@
           <a href="../../../../../primer/index.html"  >Zero-Context Primer</a>
         </li>
         <li>
-          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+          <a href="../../../../../recovery/index.html"  >Cold-Boot Recovery Model</a>
         </li>
         <li>
-          <a href="../../../../../recovery/index.html"  >Cold-Boot Recovery Model</a>
+          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
         </li>
       </ul>
     </nav>
@@ -92,7 +100,7 @@
       <div class="content body book-content" role="main">
         <section class="level-1" id="module-geometor.elementarium.elementarium">
         <span id="geometor-elementarium-elementarium"></span><h1>geometor.elementarium.elementarium<a class="headerlink" href="#module-geometor.elementarium.elementarium" title="Link to this heading">¶</a></h1>
-        <p>Main Elementarium coordinator composing optical tier, bench, and plate mixins.</p>
+        <p>Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins.</p>
         <section class="level-2" id="classes">
         <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
@@ -108,7 +116,7 @@
         <dl class="py class">
         <dt class="sig sig-object py" id="geometor.elementarium.elementarium.Elementarium">
         <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">geometor.elementarium.elementarium.</span></span><span class="sig-name descname"><span class="pre">Elementarium</span></span><a class="headerlink" href="#geometor.elementarium.elementarium.Elementarium" title="Link to this definition">¶</a></dt>
-        <dd><p>Bases: <a class="reference internal" href="../tiers/index.html#geometor.elementarium.tiers.TiersMixin" title="geometor.elementarium.tiers.TiersMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.tiers.TiersMixin</span></code></a>, <a class="reference internal" href="../bench/index.html#geometor.elementarium.bench.BenchMixin" title="geometor.elementarium.bench.BenchMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.bench.BenchMixin</span></code></a>, <a class="reference internal" href="../plates/index.html#geometor.elementarium.plates.PlatesMixin" title="geometor.elementarium.plates.PlatesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.plates.PlatesMixin</span></code></a></p>
+        <dd><p>Bases: <a class="reference internal" href="../tiers/index.html#geometor.elementarium.tiers.TiersMixin" title="geometor.elementarium.tiers.TiersMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.tiers.TiersMixin</span></code></a>, <a class="reference internal" href="../bench/index.html#geometor.elementarium.bench.BenchMixin" title="geometor.elementarium.bench.BenchMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.bench.BenchMixin</span></code></a>, <a class="reference internal" href="../optics/index.html#geometor.elementarium.optics.OpticsMixin" title="geometor.elementarium.optics.OpticsMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.optics.OpticsMixin</span></code></a>, <a class="reference internal" href="../design/index.html#geometor.elementarium.design.DesignMixin" title="geometor.elementarium.design.DesignMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.design.DesignMixin</span></code></a>, <a class="reference internal" href="../plates/index.html#geometor.elementarium.plates.PlatesMixin" title="geometor.elementarium.plates.PlatesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.plates.PlatesMixin</span></code></a>, <a class="reference internal" href="../cad/index.html#geometor.elementarium.cad.CadMixin" title="geometor.elementarium.cad.CadMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometor.elementarium.cad.CadMixin</span></code></a></p>
         <p>Coordinator for the Elementarium optical specification and Mark I prototype.</p>
         <dl class="py method">
         <dt class="sig sig-object py" id="geometor.elementarium.elementarium.Elementarium.summary">
@@ -158,6 +166,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.333-mark-i-virtual-prototype.html">Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)</a></li>
         <li><a href="../../../../../log/26.318-mark-i-optical-baseline.html">Inaugural Optical Specification & Mark I Desktop Bench Baseline</a></li>
       </ul>
     </aside>
@@ -165,11 +174,14 @@
       <h3>Tags</h3>
       <ul>
         <li><a href="../../../../../tags/brewster.html">brewster</a></li>
+        <li><a href="../../../../../tags/cad.html">cad</a></li>
         <li><a href="../../../../../tags/elementarium.html">elementarium</a></li>
         <li><a href="../../../../../tags/fused-silica.html">fused-silica</a></li>
         <li><a href="../../../../../tags/geometor-model.html">geometor-model</a></li>
         <li><a href="../../../../../tags/mark-i.html">mark-i</a></li>
+        <li><a href="../../../../../tags/optical-bench.html">optical-bench</a></li>
         <li><a href="../../../../../tags/optics.html">optics</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
@@ -197,13 +209,16 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=a58bc63e"></script>
+  <script src="../../../../../_static/documentation_options.js?v=938c9ccc"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=35d67a15"></script>
   <script src="../../../../../_static/js/collection_directory.js?v=0928c9d3"></script>
-  <script src="../../../../../_static/js/geometor_interactive.js?v=219c1955"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
   <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/fabrication/mark_i_cad_mesh.js?v=1bdc650a"></script>
+  <script src="../../../../../_static/js/elementarium-3d.js?v=01fdceac"></script>
   <script src="../../../../../_static/js/search_highlight.js"></script>
 
 </body>

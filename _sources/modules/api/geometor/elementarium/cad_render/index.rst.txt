@@ -1,0 +1,41 @@
+geometor.elementarium.cad_render
+================================
+
+.. py:module:: geometor.elementarium.cad_render
+
+.. autoapi-nested-parse::
+
+   High-resolution Z-buffered 3D CAD studio renderer (assembled & exploded views).
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   geometor.elementarium.cad_render.render_cad_studio_png
+
+
+Module Contents
+---------------
+
+.. py:function:: render_cad_studio_png(output_path: pathlib.Path, *, explode: float = 0.0, yaw_deg: float = 56.0, pitch_deg: float = 25.0, width: int = 1920, height: int = 1080) -> pathlib.Path
+
+   Render a 2x-supersampled Z-buffered 3D CAD studio plate of Mark I to PNG.
+
+   Uses a right-handed Z-up spherical camera elevated above the optical bench so
+   ``Z0`` (*Plate 0 Keystone*) sits on the front-left and the optical beam propagates
+   left-to-right through ``Z4`` (*Ground-Silica Screen*), with per-pixel Z-buffering
+   and physical alpha transmittance across all fused-silica elements.
+
+   :param output_path: Destination PNG file path.
+   :param explode: Exploded-view factor ``0.0`` (assembled) to ``1.0`` (exploded kit).
+   :param yaw_deg: Right-handed Z-up turntable azimuth in degrees (``+56`` = front-right).
+   :param pitch_deg: Camera elevation above XY plane in degrees (``+25`` = looking down).
+   :param width: Output image width in pixels.
+   :param height: Output image height in pixels.
+
+   :returns: Resolved path to the rendered PNG image.
+
+

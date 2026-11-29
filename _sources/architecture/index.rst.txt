@@ -35,8 +35,8 @@ Four-Tier Optical Stack
      - Vernier mask alignment or optical sensor array
      - Performs passive optical nomography and exposes self-describing symbolic DAG frames (``G.1``–``G.601``) for machine execution.
 
-Rational Brewster Spread Identity
----------------------------------
+Rational Brewster Spread & Orthogonality Theorem
+------------------------------------------------
 
 Under Rational Trigonometry, Brewster's law :math:`\tan\theta_B = n` avoids transcendental functions entirely. The exact incidence spread :math:`s_B = \sin^2\theta_B` for fused silica (:math:`n_D = \frac{2917}{2000}`) is strictly rational:
 
@@ -44,4 +44,4 @@ Under Rational Trigonometry, Brewster's law :math:`\tan\theta_B = n` avoids tran
 
    s_B = \frac{n_D^2}{1 + n_D^2} = \frac{8\,508\,889}{12\,508\,889} \approx 0.6802274
 
-Inclining two flat fused-silica plates at spread :math:`s_B` with orthogonal planes of incidence creates an all-glass, degradation-free cross-polarizer analyzer capable of reading ``T2`` birefringent strata indefinitely.
+Furthermore, by Snell's law (:math:`\sin\theta_i = n_D\sin\theta_t`), the Brewster condition :math:`\frac{\sin\theta_B}{\cos\theta_B} = n_D` implies :math:`\sin\theta_t = \cos\theta_B`, so **the reflected ray and the refracted ray inside the silica plate form an exact Euclidean right angle** (line spread :math:`S = 1`). ``Plate 3`` leverages this geometric invariant to communicate the exact polarization angle without angular units or numerals.

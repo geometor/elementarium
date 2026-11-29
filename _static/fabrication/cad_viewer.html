@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elementarium Mark I • 3D Component &amp; Optical Activity Studio</title>
+  <link rel="stylesheet" href="../css/elementarium-3d.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 14px 18px;
+      background: #06090f;
+      color: #e2e8f0;
+      font-family: "Fira Sans Condensed", system-ui, sans-serif;
+    }
+    .standalone-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .standalone-hdr h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin: 0;
+    }
+    .standalone-hdr a {
+      background: #182234;
+      color: #38e1eb;
+      border: 1px solid #38e1eb;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="standalone-hdr">
+    <h1>GEOMETOR Elementarium • Mark I 3D Component &amp; Optical Activity Studio</h1>
+    <a href="mark_i_assembly.obj" download>⬇ Download Full Assembly (.OBJ)</a>
+  </div>
+  <section class="elementarium-3d-studio"
+           data-preset="full_bench"
+           data-mode="cold_boot"
+           data-height="calc(100vh - 115px)"
+           data-compact="false"
+           data-explode="0"
+           aria-label="Mark I 3D Component Studio"></section>
+  <script src="mark_i_cad_mesh.js"></script>
+  <script src="../js/elementarium-3d.js"></script>
+</body>
+</html>

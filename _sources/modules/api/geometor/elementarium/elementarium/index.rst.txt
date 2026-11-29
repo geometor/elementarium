@@ -5,7 +5,7 @@ geometor.elementarium.elementarium
 
 .. autoapi-nested-parse::
 
-   Main Elementarium coordinator composing optical tier, bench, and plate mixins.
+   Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins.
 
 
 
@@ -22,7 +22,7 @@ Module Contents
 
 .. py:class:: Elementarium
 
-   Bases: :py:obj:`geometor.elementarium.tiers.TiersMixin`, :py:obj:`geometor.elementarium.bench.BenchMixin`, :py:obj:`geometor.elementarium.plates.PlatesMixin`
+   Bases: :py:obj:`geometor.elementarium.tiers.TiersMixin`, :py:obj:`geometor.elementarium.bench.BenchMixin`, :py:obj:`geometor.elementarium.optics.OpticsMixin`, :py:obj:`geometor.elementarium.design.DesignMixin`, :py:obj:`geometor.elementarium.plates.PlatesMixin`, :py:obj:`geometor.elementarium.cad.CadMixin`
 
 
    Coordinator for the Elementarium optical specification and Mark I prototype.

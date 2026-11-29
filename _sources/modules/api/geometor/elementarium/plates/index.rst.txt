@@ -5,7 +5,7 @@ geometor.elementarium.plates
 
 .. autoapi-nested-parse::
 
-   Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter.
+   Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters.
 
 
 
@@ -15,6 +15,9 @@ Attributes
 .. autoapisummary::
 
    geometor.elementarium.plates.PRIMER_PLATES
+   geometor.elementarium.plates.DAG_NODES
+   geometor.elementarium.plates.DAG_EDGES
+   geometor.elementarium.plates.PLATE_BUILDERS
 
 
 Classes
@@ -31,8 +34,17 @@ Functions
 
 .. autoapisummary::
 
+   geometor.elementarium.plates.build_p1_harmonic_model
+   geometor.elementarium.plates.build_p2_quadrance_model
+   geometor.elementarium.plates.build_p3_brewster_model
+   geometor.elementarium.plates.build_p4_birefringent_model
+   geometor.elementarium.plates.build_p5_dag_seed_model
+   geometor.elementarium.plates.build_plate_model
+   geometor.elementarium.plates.render_plate_svg
    geometor.elementarium.plates.render_keystone_svg
    geometor.elementarium.plates.export_plate_svg
+   geometor.elementarium.plates.export_all_plates
+   geometor.elementarium.plates.export_prototype_data_js
 
 
 Module Contents
@@ -44,6 +56,10 @@ Module Contents
 
 
    .. py:attribute:: plate_id
+      :type:  str
+
+
+   .. py:attribute:: slug
       :type:  str
 
 
@@ -70,36 +86,105 @@ Module Contents
 .. py:data:: PRIMER_PLATES
    :type:  tuple[PrimerPlate, ...]
 
+.. py:data:: DAG_NODES
+   :type:  tuple[tuple[int, str, str], ...]
+   :value: ((0, 'I.1', 'Equilateral Triangle & Vesica Locus'), (1, 'I.2', 'Transfer of Equal Segment'), (2,...
+
+
+.. py:data:: DAG_EDGES
+   :type:  tuple[tuple[int, int], ...]
+   :value: ((0, 1), (1, 2), (0, 3), (2, 3), (0, 4), (3, 4), (0, 5), (2, 5), (4, 5), (0, 6), (5, 6))
+
+
+.. py:function:: build_p1_harmonic_model() -> geometor.model.Model
+
+   Build exact float-free Plate 1: Complete Quadrangle & Harmonic Focus Lock.
+
+
+.. py:function:: build_p2_quadrance_model() -> geometor.model.Model
+
+   Build exact float-free Plate 2: (3, 4, 5) Orthogonal Quadrance & Altitude Partition.
+
+
+.. py:function:: build_p3_brewster_model() -> geometor.model.Model
+
+   Build exact float-free Plate 3: Brewster Right-Angle Reflection/Refraction Key.
+
+
+.. py:function:: build_p4_birefringent_model() -> geometor.model.Model
+
+   Build exact float-free Plate 4: Dual-Azimuth Birefringent Pentagram & Wave Shells.
+
+
+.. py:function:: build_p5_dag_seed_model() -> geometor.model.Model
+
+   Build exact float-free Plate 5: 7-Node Hexagonal Constructive Seed DAG.
+
+
+.. py:data:: PLATE_BUILDERS
+   :type:  dict[str, Callable[[], geometor.model.Model]]
+
+.. py:function:: build_plate_model(plate_id: str) -> geometor.model.Model
+
+   Construct the exact float-free ``geometor.model.Model`` for ``plate_id`` (`P0`..`P5`).
+
+   :param plate_id: Plate identifier ``P0``..``P5``.
+
+   :returns: Verified exact :class:`geometor.model.Model`.
+
+
+.. py:function:: render_plate_svg(plate_id: str) -> str
+
+   Render a 1:1 ``50 mm x 50 mm`` SVG reticle mask for any plate ``P0``..``P5``.
+
+   :param plate_id: Plate identifier ``P0``..``P5``.
+
+   :returns: Complete SVG document string with ``50mm x 50mm`` physical dimensions.
+
+
 .. py:function:: render_keystone_svg() -> str
 
-   Render a 1:1 50 mm x 50 mm SVG reticle mask for Plate 0 (Vesica Keystone).
-
-   Evaluates exact SymPy algebraic coordinates from :func:`build_keystone_plate_model`
-   strictly at the SVG serialization boundary, mapping unit chord ``|AB| = 1``
-   to ``unit_chord_mm = 20 mm`` centered on a ``50 mm x 50 mm`` quartz reticle.
-
-   :returns: Complete SVG document string with physical ``mm`` dimensions and ``.euclid-graphic`` styling.
+   Render the 1:1 ``50 mm x 50 mm`` SVG reticle mask for ``Plate 0``.
 
 
-.. py:function:: export_plate_svg(output_path: pathlib.Path) -> pathlib.Path
+.. py:function:: export_plate_svg(output_path: pathlib.Path, plate_id: str = 'P0') -> pathlib.Path
 
-   Write the 1:1 50 mm x 50 mm Plate 0 SVG reticle mask to disk.
+   Write a 1:1 ``50 mm x 50 mm`` SVG reticle mask for ``plate_id`` to disk.
 
-   :param output_path: Destination file path for the generated SVG.
+   :param output_path: Destination file path.
+   :param plate_id: Plate identifier ``P0``..``P5`` (default ``P0``).
 
-   :returns: Resolved path to the written SVG file.
+   :returns: Resolved written SVG path.
+
+
+.. py:function:: export_all_plates(output_dir: pathlib.Path) -> list[pathlib.Path]
+
+   Export 1:1 ``50 mm x 50 mm`` SVG reticle masks for all Mark I plates ``P0``..``P5``.
+
+   :param output_dir: Directory where ``plate_*.svg`` files will be written.
+
+   :returns: Ordered list of written SVG paths.
+
+
+.. py:function:: export_prototype_data_js(output_path: pathlib.Path) -> pathlib.Path
+
+   Export canonical exact-model geometry and optical constants to ``mark_i_data.js``.
+
+   :param output_path: Destination ``.js`` path for the Virtual Prototype bundle.
+
+   :returns: Resolved written file path.
 
 
 .. py:class:: PlatesMixin
 
-   Mixin for Elementarium class providing Primer plate lookup and SVG export.
+   Mixin for Elementarium class providing Primer plate models and SVG/JS exporters.
 
 
    .. py:property:: plates
       :type: tuple[PrimerPlate, ...]
 
 
-      Return the ordered Mark I Primer plate catalog.
+      Return the ordered Mark I Primer plate catalog (`P0`..`P5`).
 
 
    .. py:method:: get_plate(plate_id: str) -> PrimerPlate
@@ -114,9 +199,27 @@ Module Contents
 
 
 
+   .. py:method:: build_plate(plate_id: str) -> geometor.model.Model
+
+      Construct the exact float-free ``geometor.model.Model`` for ``plate_id``.
+
+
+
    .. py:method:: export_keystone_svg(output_path: pathlib.Path) -> pathlib.Path
 
       Export Plate 0 (Vesica Keystone) 1:1 SVG reticle mask to ``output_path``.
+
+
+
+   .. py:method:: export_all_plate_svgs(output_dir: pathlib.Path) -> list[pathlib.Path]
+
+      Export 1:1 SVG reticle masks for all six Mark I plates ``P0``..``P5``.
+
+
+
+   .. py:method:: export_simulator_bundle(output_path: pathlib.Path) -> pathlib.Path
+
+      Export canonical ``mark_i_data.js`` bundle for the Virtual Prototype.
 
 
 

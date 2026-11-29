@@ -19,7 +19,9 @@ Elementarium
    :maxdepth: 2
 
    architecture/index
+   design/index
    prototype/index
+   fabrication/index
    primer/index
    recovery/index
    glossary

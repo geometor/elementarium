@@ -1,0 +1,315 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>3D CAD &amp; Fabrication — Elementarium • GEOMETOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://geometor.github.io/elementarium/fabrication/" />
+  <meta name="description" content="The Elementarium Mark I mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from MarkIBenchSpec as watertight millimeter triangle…" />
+  <meta property="og:site_name" content="GEOMETOR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="3D CAD &amp; Fabrication — Elementarium • GEOMETOR" />
+  <meta property="og:description" content="The Elementarium Mark I mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from MarkIBenchSpec as watertight millimeter triangle…" />
+  <meta property="og:url" content="https://geometor.github.io/elementarium/fabrication/" />
+  <meta property="og:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Elementarium — GEOMETOR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3D CAD &amp; Fabrication — Elementarium • GEOMETOR" />
+  <meta name="twitter:description" content="The Elementarium Mark I mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from MarkIBenchSpec as watertight millimeter triangle…" />
+  <meta name="twitter:image" content="https://geometor.github.io/elementarium/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Elementarium — GEOMETOR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/styles.css?v=74ac3328" />
+  <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/elementarium-3d.css?v=8232d529" />
+  <link rel="stylesheet" href="../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../index.html" title="Home">
+        <img src="../_static/logo.png" class="logo" alt="GEOMETOR elementarium"/>
+        <div class="org-repo">
+          <span class="org">GEOMETOR</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">elementarium</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../architecture/index.html"  >Optical Architecture</a>
+        </li>
+        <li>
+          <a href="../design/index.html"  >Engineering Design & BOM</a>
+        </li>
+        <li>
+          <a href="../glossary.html"  >Glossary</a>
+        </li>
+        <li>
+          <a href="../prototype/index.html"  >Mark I Virtual Prototype</a>
+        </li>
+        <li>
+          <a href="#" class="is-active" aria-selected="true" aria-current="page">3D CAD & Fabrication</a>
+        </li>
+        <li>
+          <a href="../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../primer/index.html"  >Zero-Context Primer</a>
+        </li>
+        <li>
+          <a href="../recovery/index.html"  >Cold-Boot Recovery Model</a>
+        </li>
+        <li>
+          <a href="../modules/index.html"  >Modules</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <span class="book-crumb-current is-section-root" aria-current="page">3D CAD & Fabrication</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../prototype/index.html" title="Mark I Virtual Prototype">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../primer/index.html" title="Zero-Context Primer"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="d-cad-fabrication">
+        <h1>3D CAD &amp; Fabrication<a class="headerlink" href="#d-cad-fabrication" title="Link to this heading">¶</a></h1>
+        <p>The <strong>Elementarium Mark I</strong> mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from <a class="reference internal" href="../modules/api/geometor/elementarium/bench/index.html#geometor.elementarium.bench.MarkIBenchSpec" title="geometor.elementarium.bench.MarkIBenchSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarkIBenchSpec</span></code></a> as watertight millimeter triangle meshes (<a class="reference internal" href="../modules/api/geometor/elementarium/cad/index.html#module-geometor.elementarium.cad" title="geometor.elementarium.cad"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.elementarium.cad</span></code></a>) rendered interactively via the <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">elementarium-3d::</span></code> directive (<a class="reference internal" href="../modules/api/geometor/elementarium/sphinx_ext/index.html#module-geometor.elementarium.sphinx_ext" title="geometor.elementarium.sphinx_ext"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.elementarium.sphinx_ext</span></code></a>).</p>
+        <section class="level-2" id="interactive-3d-component-prismatic-optical-studio">
+        <h2>Interactive 3D Component &amp; Prismatic Optical Studio<a class="headerlink" href="#interactive-3d-component-prismatic-optical-studio" title="Link to this heading">¶</a></h2>
+        <p>Select any component preset (<strong>Full Bench</strong>, <strong>MK1-01 Rail</strong>, <strong>Z0 Keystone</strong>, <strong>Z1 Collimator</strong>, <strong>Z2 Rotary Stage</strong>, <strong>Z3 Brewster</strong>, <strong>Z4 Screen</strong>, or <strong>60° Prism</strong>; keys <code class="docutils literal notranslate"><span class="pre">1</span></code>–<code class="docutils literal notranslate"><span class="pre">8</span></code>), press <code class="docutils literal notranslate"><span class="pre">P</span></code> to toggle <strong>Euclid I.1 60° Prismatic Dispersion</strong> (WebGL2 multipass Sellmeier chromatic refraction + additive volumetric rainbow fan + Fraunhofer solar lines), or press <code class="docutils literal notranslate"><span class="pre">F</span></code> to pop out into full-screen <strong>Theater Mode</strong>:</p>
+        <section class="elementarium-3d-studio" data-preset="full_bench" data-mode="cold_boot" data-height="650px" data-compact="false" data-explode="0" data-title="Mark I Optical Bench • Full Assembly (Z0–Z4)" aria-label="Mark I Optical Bench • Full Assembly (Z0–Z4)"><div class="elem3d-noscript">Interactive 3D Component Viewer: Mark I Optical Bench • Full Assembly (Z0–Z4) (requires WebGL / JavaScript).</div></section></section>
+        <section class="level-2" id="assembled-exploded-studio-plates">
+        <h2>Assembled &amp; Exploded Studio Plates<a class="headerlink" href="#assembled-exploded-studio-plates" title="Link to this heading">¶</a></h2>
+        <p>Z-buffered studio plates rendered directly from <a class="reference internal" href="../modules/api/geometor/elementarium/cad_render/index.html#geometor.elementarium.cad_render.render_cad_studio_png" title="geometor.elementarium.cad_render.render_cad_studio_png"><code class="xref py py-func docutils literal notranslate"><span class="pre">render_cad_studio_png()</span></code></a> (<cite>python -m geometor.elementarium build-cad</cite>):</p>
+        <figure class="align-center" id="id1">
+        <img alt="Elementarium Mark I Assembled 3D CAD Studio Render" src="../_images/mark_i_assembled_studio.png" />
+        <figcaption>
+        <p><span class="caption-text"><strong>Assembled Benchtop Configuration</strong> (<cite>explode = 0.0</cite>): <code class="docutils literal notranslate"><span class="pre">Z0</span></code> <em>Vesica Keystone</em> (amber quartz, front-left) through <code class="docutils literal notranslate"><span class="pre">Z1</span></code> <em>Planoconvex Singlet Collimator</em>, <code class="docutils literal notranslate"><span class="pre">Z2</span></code> <em>Knurled Bronze/ZrO₂ Rotary Reticle Stage</em>, <code class="docutils literal notranslate"><span class="pre">Z3</span></code> <em>Open-Top Crossed Brewster U-Cradle</em> (<span class="math notranslate nohighlight">\(55.564^\circ\)</span>), and <code class="docutils literal notranslate"><span class="pre">Z4</span></code> <em>Ground-Silica Projection Screen</em> (<cite>137.082 mm</cite>).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        <figure class="align-center" id="id2">
+        <img alt="Elementarium Mark I Exploded Kinematic Kit 3D Render" src="../_images/mark_i_exploded_studio.png" />
+        <figcaption>
+        <p><span class="caption-text"><strong>Exploded Kinematic Fabrication Kit</strong> (<cite>explode = 1.0</cite>): Drop-in V-groove assembly vectors onto the <code class="docutils literal notranslate"><span class="pre">180</span> <span class="pre">×</span> <span class="pre">80</span> <span class="pre">×</span> <span class="pre">24</span> <span class="pre">mm</span></code> golden optical rail (<cite>MK1-01</cite>).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        </section>
+        <section class="level-2" id="watertight-binary-stl-fabrication-kit">
+        <h2>Watertight Binary <code class="docutils literal notranslate"><span class="pre">.stl</span></code> Fabrication Kit<a class="headerlink" href="#watertight-binary-stl-fabrication-kit" title="Link to this heading">¶</a></h2>
+        <p>All seven mechanical solids (stators, carriers, and rotatable Vernier rotor) are verified manifold watertight (<a class="reference internal" href="../modules/api/geometor/elementarium/cad/index.html#geometor.elementarium.cad.SolidMesh.is_watertight" title="geometor.elementarium.cad.SolidMesh.is_watertight"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_watertight()</span></code></a>) in millimeter units for Track I benchtop prototyping (SLA photopolymer resin, SLS nylon, or 3-axis CNC 6061-T6 aluminum / black basalt), alongside the full multi-material <a class="reference external" href="../_static/fabrication/mark_i_assembly.obj">mark_i_assembly.obj</a>:</p>
+        <table class="docutils align-default">
+        <colgroup>
+        <col style="width: 20.0%" />
+        <col style="width: 26.0%" />
+        <col style="width: 18.0%" />
+        <col style="width: 11.0%" />
+        <col style="width: 25.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Binary STL File</p></th>
+        <th class="head"><p>Component &amp; Station</p></th>
+        <th class="head"><p>Envelope <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">×</span> <span class="pre">Y</span> <span class="pre">×</span> <span class="pre">Z</span></code></p></th>
+        <th class="head"><p>Volume</p></th>
+        <th class="head"><p>Print / Machining Orientation</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_01_golden_rail.stl">mk1_01_golden_rail.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-01</span></code> Golden Kinematic Rail (<code class="docutils literal notranslate"><span class="pre">Z0</span></code>–<code class="docutils literal notranslate"><span class="pre">Z4</span></code> nibs)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">80.0</span> <span class="pre">×</span> <span class="pre">180.0</span> <span class="pre">×</span> <span class="pre">25.2</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">326.05</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Flat on <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">0</span></code> datum base; zero supports required.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_02_keystone_carrier.stl">mk1_02_keystone_carrier.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-02</span></code> <code class="docutils literal notranslate"><span class="pre">Z0</span></code> Keystone Reticle Carrier (<code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">58.0</span> <span class="pre">×</span> <span class="pre">12.0</span> <span class="pre">×</span> <span class="pre">78.15</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">13.95</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Lay flat on <code class="docutils literal notranslate"><span class="pre">+Y</span></code> rear face for support-free aperture window.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_03_collimator_mount.stl">mk1_03_collimator_mount.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-03</span></code> <code class="docutils literal notranslate"><span class="pre">Z1</span></code> Singlet Slip-Ring (<code class="docutils literal notranslate"><span class="pre">32.361</span> <span class="pre">mm</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">46.0</span> <span class="pre">×</span> <span class="pre">13.0</span> <span class="pre">×</span> <span class="pre">72.65</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">10.39</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Lay flat on <code class="docutils literal notranslate"><span class="pre">+Y</span></code> rear face for concentric <code class="docutils literal notranslate"><span class="pre">Ø38.1</span> <span class="pre">mm</span></code> bore roundness.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_04_rotary_reticle_stage.stl">mk1_04_rotary_reticle_stage.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-04</span></code> <code class="docutils literal notranslate"><span class="pre">Z2</span></code> Stationary Rotary Saddle Stator</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">76.7</span> <span class="pre">×</span> <span class="pre">16.0</span> <span class="pre">×</span> <span class="pre">51.0</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">9.02</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Lay flat on <code class="docutils literal notranslate"><span class="pre">+Y</span></code> stator face; cradles the zirconia rotor race.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_04_zro2_rotor.stl">mk1_04_zro2_rotor.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-04R</span></code> <code class="docutils literal notranslate"><span class="pre">Z2</span></code> 16-Lobe Vernier Rotor Ring</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">67.6</span> <span class="pre">×</span> <span class="pre">8.4</span> <span class="pre">×</span> <span class="pre">67.6</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">9.88</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Print flat on <code class="docutils literal notranslate"><span class="pre">-Y</span></code> face; phosphor bronze or tough SLA resin.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_08_brewster_cradle.stl">mk1_08_brewster_cradle.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-08</span></code> <code class="docutils literal notranslate"><span class="pre">Z3</span></code> Open-Top Brewster U-Cradle (<code class="docutils literal notranslate"><span class="pre">84.721</span> <span class="pre">mm</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">52.0</span> <span class="pre">×</span> <span class="pre">49.0</span> <span class="pre">×</span> <span class="pre">67.65</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">41.99</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Lay on <code class="docutils literal notranslate"><span class="pre">-Y</span></code> end face; open-top U-channel prints without internal supports.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference external" href="../_static/fabrication/stl/mk1_10_screen_holder.stl">mk1_10_screen_holder.stl</a></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">MK1-10</span></code> <code class="docutils literal notranslate"><span class="pre">Z4</span></code> Ground-Silica Screen Frame (<code class="docutils literal notranslate"><span class="pre">137.082</span> <span class="pre">mm</span></code>)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">82.0</span> <span class="pre">×</span> <span class="pre">14.0</span> <span class="pre">×</span> <span class="pre">90.15</span> <span class="pre">mm</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">16.48</span> <span class="pre">cm³</span></code></p></td>
+        <td><p>Lay flat on <code class="docutils literal notranslate"><span class="pre">+Y</span></code> rear face; accepts <code class="docutils literal notranslate"><span class="pre">75</span> <span class="pre">×</span> <span class="pre">75</span> <span class="pre">×</span> <span class="pre">2</span> <span class="pre">mm</span></code> silica diffuser.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="live-parametric-cad-bridges-ingetrazo-freecad">
+        <h2>Live Parametric CAD Bridges (IngeTrazo &amp; FreeCAD)<a class="headerlink" href="#live-parametric-cad-bridges-ingetrazo-freecad" title="Link to this heading">¶</a></h2>
+        <p>In addition to standalone <code class="docutils literal notranslate"><span class="pre">.stl</span></code> and <code class="docutils literal notranslate"><span class="pre">.obj</span></code> generation via <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">geometor.elementarium</span> <span class="pre">build-cad</span></code>, the <code class="docutils literal notranslate"><span class="pre">model_3d/</span></code> directory provides live parametric builders for interactive CAD modeling and B-Rep STEP export:</p>
+        <ol class="arabic">
+        <li><p><strong>IngeTrazo 0.6.0 Live Bridge</strong> (<code class="docutils literal notranslate"><span class="pre">model_3d/build_ingetrazo_mark_i.py</span></code>):
+        Constructs a <code class="docutils literal notranslate"><span class="pre">0.90</span> <span class="pre">m</span></code> granite optical table beside the <code class="docutils literal notranslate"><span class="pre">1.70</span> <span class="pre">m</span></code> <code class="docutils literal notranslate"><span class="pre">Engineer</span></code> scale reference and populates <code class="docutils literal notranslate"><span class="pre">Lab_Table</span></code>, <code class="docutils literal notranslate"><span class="pre">MK1_Chassis</span></code>, <code class="docutils literal notranslate"><span class="pre">MK1_Mounts</span></code>, and <code class="docutils literal notranslate"><span class="pre">SiO2_Optics</span></code> layers in real time over TCP port <code class="docutils literal notranslate"><span class="pre">4763</span></code>:</p>
+        <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start IngeTrazo -&gt; AI -&gt; Start bridge, then push the live Mark I assembly:</span>
+        python<span class="w"> </span>model_3d/build_ingetrazo_mark_i.py<span class="w"> </span>--live
+        </pre></div>
+        </div>
+        </li>
+        <li><p><strong>FreeCAD Parametric Maker Component</strong> (<code class="docutils literal notranslate"><span class="pre">model_3d/freecad_mark_i.py</span></code>):
+        Generates exact OpenCASCADE B-Rep solids (<code class="docutils literal notranslate"><span class="pre">elementarium_mark_i.FCStd</span></code> and ISO 10303-21 <code class="docutils literal notranslate"><span class="pre">elementarium_mark_i.step</span></code>) for CNC toolpath CAM:</p>
+        <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>freecadcmd<span class="w"> </span>model_3d/freecad_mark_i.py
+        </pre></div>
+        </div>
+        </li>
+        </ol>
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../prototype/index.html" title="Mark I Virtual Prototype">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../index.html">Elementarium</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../primer/index.html" title="Zero-Context Primer"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../log/26.333-mark-i-virtual-prototype.html">Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)</a></li>
+        <li><a href="../log/26.318-mark-i-optical-baseline.html">Inaugural Optical Specification & Mark I Desktop Bench Baseline</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../tags/brewster.html">brewster</a></li>
+        <li><a href="../tags/cad.html">cad</a></li>
+        <li><a href="../tags/elementarium.html">elementarium</a></li>
+        <li><a href="../tags/fused-silica.html">fused-silica</a></li>
+        <li><a href="../tags/geometor-model.html">geometor-model</a></li>
+        <li><a href="../tags/mark-i.html">mark-i</a></li>
+        <li><a href="../tags/optical-bench.html">optical-bench</a></li>
+        <li><a href="../tags/optics.html">optics</a></li>
+        <li><a href="../tags/webgl2.html">webgl2</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../types/log.html">log</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/geometor/elementarium" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/geometor/elementarium/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, GEOMETOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+  <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../_static/js/collection_controls.js?v=35d67a15"></script>
+  <script src="../_static/js/collection_directory.js?v=0928c9d3"></script>
+  <script src="../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../_static/fabrication/mark_i_cad_mesh.js?v=1bdc650a"></script>
+  <script src="../_static/js/elementarium-3d.js?v=01fdceac"></script>
+  <script>window.MathJax = {"options": {"ignoreHtmlClass": ".*|etc-lazy-math", "processHtmlClass": "math|arithmatex", "enableComplexity": true, "makeCollapsible": true, "menuOptions": {"settings": {"zoom": "Click", "zscale": "200%", "collapsible": true, "enrich": true, "speech": false, "braille": false, "assistiveMml": false}}}, "output": {"displayOverflow": "linebreak", "linebreaks": {"inline": true}}}</script>
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  <script src="../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

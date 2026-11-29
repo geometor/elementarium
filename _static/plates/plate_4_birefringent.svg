@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="50mm" viewBox="0 0 50.00 50.00" class="euclid-graphic elementarium-reticle" data-plate="P4">
+  <rect x="0.50" y="0.50" width="49.00" height="49.00" fill="#0c121d" stroke="#8aa2c8" stroke-width="0.25" rx="1.0"/>
+  <line x1="2.50" y1="25.0000" x2="47.50" y2="25.0000" stroke="#2f3f58" stroke-width="0.11" stroke-dasharray="0.8,0.6"/>
+  <line x1="3.0000" y1="25.0000" x2="43.5000" y2="25.0000" stroke="#5c7089" stroke-width="0.15" data-id="Axis_X" class="biref_ch_b"/>
+  <line x1="25.0000" y1="47.0000" x2="25.0000" y2="3.0000" stroke="#5c7089" stroke-width="0.15" data-id="Axis_Y" class="biref_ch_b"/>
+  <polygon points="25.0000,7.5000 41.6435,19.5922 35.2862,39.1578 14.7138,39.1578 8.3565,19.5922" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.22" data-id="Pentagon" class="biref_ch_a pentagon"/>
+  <polygon points="25.0000,7.5000 35.2862,39.1578 8.3565,19.5922 41.6435,19.5922 14.7138,39.1578" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.22" data-id="Pentagram" class="biref_ch_a pentagram"/>
+  <circle cx="25.0000" cy="25.0000" r="17.5000" fill="none" stroke="#c084fc" stroke-width="0.18" stroke-dasharray="0.7,0.5" data-id="( O 1 )" class="biref_ch_b"/>
+  <circle cx="25.0000" cy="25.0000" r="3.5000" fill="none" stroke="#c084fc" stroke-width="0.18" stroke-dasharray="0.7,0.5" data-id="Shell_1" class="biref_ch_b"/>
+  <circle cx="25.0000" cy="25.0000" r="7.0000" fill="none" stroke="#c084fc" stroke-width="0.18" stroke-dasharray="0.7,0.5" data-id="Shell_2" class="biref_ch_b"/>
+  <circle cx="25.0000" cy="25.0000" r="10.5000" fill="none" stroke="#c084fc" stroke-width="0.18" stroke-dasharray="0.7,0.5" data-id="Shell_3" class="biref_ch_b"/>
+  <circle cx="25.0000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="O" class="given biref_ch_b"/>
+  <circle cx="25.0000" cy="7.5000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V0" class="given biref_ch_a"/>
+  <circle cx="42.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="X_pos" class="biref_ch_b"/>
+  <circle cx="7.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="X_neg" class="biref_ch_b"/>
+  <circle cx="41.6435" cy="19.5922" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V1" class="biref_ch_a"/>
+  <circle cx="8.3565" cy="19.5922" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V4" class="biref_ch_a"/>
+  <circle cx="35.2862" cy="39.1578" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V2" class="biref_ch_a"/>
+  <circle cx="14.7138" cy="39.1578" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="V3" class="biref_ch_a"/>
+  <circle cx="28.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="R_1" class="biref_ch_b"/>
+  <circle cx="32.0000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="R_2" class="biref_ch_b"/>
+  <circle cx="35.5000" cy="25.0000" r="0.36" fill="#e5c07b" stroke="#0b0e14" stroke-width="0.11" data-id="R_3" class="biref_ch_b"/>
+</svg>

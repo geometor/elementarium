@@ -60,6 +60,10 @@ Module Contents
       :type:  sympy.Rational
 
 
+   .. py:attribute:: rail_length_mm
+      :type:  sympy.Rational
+
+
    .. py:property:: collimator_station_mm
       :type: sympy.Expr
 
@@ -79,6 +83,13 @@ Module Contents
 
 
       Exact Brewster analyzer stage distance u * phi^3 in millimeters.
+
+
+   .. py:property:: screen_station_mm
+      :type: sympy.Expr
+
+
+      Exact ground-silica projection screen datum u * phi^4 in millimeters.
 
 
    .. py:property:: brewster_spread

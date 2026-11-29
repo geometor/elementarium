@@ -33,6 +33,30 @@
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "changelog"
     },
+    "design/index": {
+      "id": "design/index",
+      "docname": "design/index",
+      "type": "article",
+      "title": "Engineering Design & BOM",
+      "url": "https://geometor.github.io/elementarium/design/",
+      "description": "This specification defines the mechanical datum, optical ray budget, dielectric polarization physics, and Bill of Materials for fabricating the Elementarium Mark I benchtop prototype.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image": "https://geometor.github.io/elementarium/_static/design/mark_i_blueprint.svg",
+      "image_alt": "Elementarium Mark I Side Elevation and Brewster Orthogonality Blueprint"
+    },
+    "fabrication/index": {
+      "id": "fabrication/index",
+      "docname": "fabrication/index",
+      "type": "article",
+      "title": "3D CAD & Fabrication",
+      "url": "https://geometor.github.io/elementarium/fabrication/",
+      "description": "The Elementarium Mark I mechanical chassis, dry zirconia rotary bearing, and fused-silica optical elements are parameterized directly from MarkIBenchSpec as watertight millimeter triangle meshes (geometor.elementarium.cad) rendered…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image": "https://geometor.github.io/elementarium/_images/mark_i_assembled_studio.png",
+      "image_alt": "Elementarium Mark I Assembled 3D CAD Studio Render"
+    },
     "glossary": {
       "id": "glossary",
       "docname": "glossary",
@@ -78,6 +102,27 @@
         ]
       }
     },
+    "log/26.333-mark-i-virtual-prototype": {
+      "id": "log/26.333-mark-i-virtual-prototype",
+      "docname": "log/26.333-mark-i-virtual-prototype",
+      "type": "log",
+      "title": "Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)",
+      "url": "https://geometor.github.io/elementarium/log/26.333-mark-i-virtual-prototype.html",
+      "description": "Merged feature/mark-i-virtual-prototype into main for v0.2.0, delivering exact P0–P5 reticle models, Fresnel/Jones optical physics, watertight STL fabrication builders, the .. elementarium-3d:: Sphinx viewer, and the WebGL2 chromatic…",
+      "description_source": "summary",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "Mark I Virtual Optical Bench, 3D CAD Kit & Multipass Sellmeier Shader (v0.2.0)",
+      "facets": {
+        "author": "phi",
+        "date": "26.333-072600",
+        "tags": [
+          "mark-i",
+          "webgl2",
+          "cad",
+          "optical-bench"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -111,6 +156,28 @@
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "geometor.elementarium.bench"
     },
+    "modules/api/geometor/elementarium/cad/index": {
+      "id": "modules/api/geometor/elementarium/cad/index",
+      "docname": "modules/api/geometor/elementarium/cad/index",
+      "type": "article",
+      "title": "geometor.elementarium.cad",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/cad/",
+      "description": "Parametric watertight 3D CAD solid generator (.stl / .obj) for Mark I hardware.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.cad"
+    },
+    "modules/api/geometor/elementarium/cad_render/index": {
+      "id": "modules/api/geometor/elementarium/cad_render/index",
+      "docname": "modules/api/geometor/elementarium/cad_render/index",
+      "type": "article",
+      "title": "geometor.elementarium.cad_render",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/cad_render/",
+      "description": "High-resolution Z-buffered 3D CAD studio renderer (assembled & exploded views).",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.cad_render"
+    },
     "modules/api/geometor/elementarium/cli/index": {
       "id": "modules/api/geometor/elementarium/cli/index",
       "docname": "modules/api/geometor/elementarium/cli/index",
@@ -122,16 +189,38 @@
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "geometor.elementarium.cli"
     },
+    "modules/api/geometor/elementarium/design/index": {
+      "id": "modules/api/geometor/elementarium/design/index",
+      "docname": "modules/api/geometor/elementarium/design/index",
+      "type": "article",
+      "title": "geometor.elementarium.design",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/design/",
+      "description": "Mark I Desktop Prototype mechanical layout, Bill of Materials, and CAD SVG exporter.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.design"
+    },
     "modules/api/geometor/elementarium/elementarium/index": {
       "id": "modules/api/geometor/elementarium/elementarium/index",
       "docname": "modules/api/geometor/elementarium/elementarium/index",
       "type": "article",
       "title": "geometor.elementarium.elementarium",
       "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/elementarium/",
-      "description": "Main Elementarium coordinator composing optical tier, bench, and plate mixins.",
+      "description": "Main Elementarium coordinator composing optical, bench, design, CAD, and plate mixins.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "geometor.elementarium.elementarium"
+    },
+    "modules/api/geometor/elementarium/optics/index": {
+      "id": "modules/api/geometor/elementarium/optics/index",
+      "docname": "modules/api/geometor/elementarium/optics/index",
+      "type": "article",
+      "title": "geometor.elementarium.optics",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/optics/",
+      "description": "Dielectric Fresnel polarization, Jones birefringence, and paraxial blur physics.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.optics"
     },
     "modules/api/geometor/elementarium/plates/index": {
       "id": "modules/api/geometor/elementarium/plates/index",
@@ -139,10 +228,21 @@
       "type": "article",
       "title": "geometor.elementarium.plates",
       "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/plates/",
-      "description": "Mark I Primer plate catalog and 1:1 50mm reticle SVG mask exporter.",
+      "description": "Mark I Primer plate catalog, exact geometor.model builders, and SVG/JS exporters.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "geometor.elementarium.plates"
+    },
+    "modules/api/geometor/elementarium/sphinx_ext/index": {
+      "id": "modules/api/geometor/elementarium/sphinx_ext/index",
+      "docname": "modules/api/geometor/elementarium/sphinx_ext/index",
+      "type": "article",
+      "title": "geometor.elementarium.sphinx_ext",
+      "url": "https://geometor.github.io/elementarium/modules/api/geometor/elementarium/sphinx_ext/",
+      "description": "Sphinx extension providing the .. elementarium-3d:: interactive component directive.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
+      "image_alt": "geometor.elementarium.sphinx_ext"
     },
     "modules/api/geometor/elementarium/tiers/index": {
       "id": "modules/api/geometor/elementarium/tiers/index",
@@ -161,7 +261,7 @@
       "type": "article",
       "title": "Modules",
       "url": "https://geometor.github.io/elementarium/modules/",
-      "description": "geometor.elementarium follows the GEOMETOR Mixin Architecture, separating optical tier physics, Mark I bench geometry, and Primer reticle export into composable modules:",
+      "description": "geometor.elementarium follows the GEOMETOR Mixin Architecture, separating optical tier definitions, Fresnel/Jones physics, mechanical CAD/BOM design, Mark I bench geometry, and exact Primer reticle synthesis:",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image_alt": "Modules"
@@ -172,22 +272,22 @@
       "type": "article",
       "title": "Zero-Context Primer",
       "url": "https://geometor.github.io/elementarium/primer/",
-      "description": "The Mark I Primer opens without characters, numerals, or cultural iconography. Every symbol and operational instruction is earned constructively from incidence and equidistance.",
+      "description": "All six Mark I Primer plates (P0–P5) are constructed in geometor.model with zero floating-point coordinates and verified via Rational Trigonometry invariants prior to 50 mm × 50 mm SVG mask serialization (geometor.elementarium.plates). No…",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image": "https://geometor.github.io/elementarium/_static/plates/plate_0_keystone.svg",
-      "image_alt": "Plate 0 Vesica Keystone 50mm x 50mm Reticle"
+      "image_alt": "Plate 0 Vesica Keystone Reticle"
     },
     "prototype/index": {
       "id": "prototype/index",
       "docname": "prototype/index",
       "type": "article",
-      "title": "Mark I Desktop Prototype",
+      "title": "Mark I Virtual Prototype",
       "url": "https://geometor.github.io/elementarium/prototype/",
-      "description": "The immediate engineering objective of geometor.elementarium is the Mark I Desktop Optical Prototype: a benchtop, completely unpowered passive optical instrument built around 50 mm × 50 mm fused-silica plates on a golden-proportioned…",
+      "description": "The interactive Mark I Virtual Optical Bench below executes real-time 3D ray geometry, paraxial defocus convolution, two-surface dielectric Fresnel reflection, and spectral Jones-matrix birefringence over the exact geometor.model…",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
-      "image_alt": "Mark I Desktop Prototype"
+      "image_alt": "Mark I Virtual Prototype"
     },
     "recovery/index": {
       "id": "recovery/index",
