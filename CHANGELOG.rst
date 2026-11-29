@@ -4,6 +4,14 @@ changelog
 
 :project: geometor.elementarium
 
+0.2.0
+-----
+*2026-11-29*
+
+- **added**: Full **Mark I Engineering Design & Virtual Optical Bench** (``design.py``, ``optics.py``, ``plates.py`` P0–P5 exact symbolic models, interactive HTML/JS bench simulator with multipass WebGL2 chromatic Sellmeier refraction, volumetric rainbow dispersion, and Fraunhofer prism shader).
+- **added**: Watertight **3D CAD / STL Fabrication Kit** (``cad.py``, ``cad_render.py``, ``model_3d/build_ingetrazo_mark_i.py``, ``model_3d/freecad_mark_i.py``, binary ``.stl`` / ``.obj`` / ``.mtl`` assemblies, and Z-buffered studio renders) paired with the ``.. elementarium-3d::`` Sphinx viewer directive (``sphinx_ext.py``) featuring ``F``-key theater mode.
+- **changed**: Standardized ``README.md`` with medallion branding, refreshed Foundation HTML+CSS social banners, and rebuilt clean documentation with ``photon-platform/publish`` ``v0.6.0``.
+
 0.1.1
 -----
 *2026-11-15*
