@@ -1,5 +1,6 @@
 :navigation: header
-:order: 30
+:order: 28
+:nav_title: Primer
 
 ===================
 Zero-Context Primer

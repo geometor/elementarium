@@ -1,5 +1,6 @@
 :navigation: header
 :order: 20
+:nav_title: Prototype
 
 ========================
 Mark I Virtual Prototype
