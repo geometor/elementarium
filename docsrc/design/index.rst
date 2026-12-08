@@ -1,5 +1,6 @@
 :navigation: header
 :order: 15
+:nav_title: Design
 
 ========================
 Engineering Design & BOM

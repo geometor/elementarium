@@ -1,5 +1,6 @@
 :navigation: header
 :order: 40
+:nav_title: Recovery
 
 ==========================
 Cold-Boot Recovery Model
