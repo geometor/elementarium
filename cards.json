@@ -59,6 +59,12 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/elementarium/_static/medallion.svg",
       "image": "https://geometor.github.io/elementarium/_images/mark_i_assembled_studio.png",
+      "image_thumb": "https://geometor.github.io/elementarium/_thumbs/mark_i_assembled_studio_thumb_a00ff63b6d.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 270,
+      "image_hero": "https://geometor.github.io/elementarium/_thumbs/mark_i_assembled_studio_hero_7c7bdbbc63.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 540,
       "image_alt": "Elementarium Mark I Assembled 3D CAD Studio Render"
     },
     "glossary": {
